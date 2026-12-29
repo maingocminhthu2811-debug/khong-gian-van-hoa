@@ -1,0 +1,6 @@
+{
+  "name": "Không Gian Văn Hóa Hồ Chí Minh — Triển Lãm 3D Ao Sen",
+  "description": "Triển lãm 3D tương tác Không Gian Văn Hóa Hồ Chí Minh với 2 vách tường lịch sử góc 120° trong không gian Ao Sen và 21 mốc tư liệu chi tiết.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

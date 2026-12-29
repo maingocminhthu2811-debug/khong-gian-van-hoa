@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <title>Không Gian Văn Hóa Hồ Chí Minh — Triển Lãm 3D Ao Sen</title>
+  <meta name="description" content="Triển lãm 3D tương tác Không Gian Văn Hóa Hồ Chí Minh với 2 vách tường lịch sử góc 120° trong không gian Ao Sen và 21 mốc tư liệu chi tiết.">
+  <meta property="og:title" content="Không Gian Văn Hóa Hồ Chí Minh — Triển Lãm 3D Ao Sen">
+  <meta property="og:description" content="Triển lãm 3D tương tác Không Gian Văn Hóa Hồ Chí Minh với 2 vách tường lịch sử góc 120° trong không gian Ao Sen và 21 mốc tư liệu chi tiết.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="image" href="/assets/aistudio/vach_1_f4308eab.webp" type="image/webp">
+  <link rel="preload" as="image" href="/assets/aistudio/vach_2_c7c72ea9.webp" type="image/webp">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Merriweather:wght@700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = { darkMode: 'class' };
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root, html, body {
+      color-scheme: light only;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #fbf6ec;
+      color: #1c1917;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .font-serif-title { font-family: 'Merriweather', serif; }
+    #canvas-container {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      background-color: #fbf6ec;
+    }
+    #canvas-container:active { cursor: grabbing; }
+    #canvas-container canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .safari-blur-modal {
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .safari-blur-lightbox {
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+    .modal-img-safe {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: auto;
+    }
+    .custom-scroll {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #d6ccc2; border-radius: 999px; }
+    .light-lock {
+      color-scheme: light only;
+    }
+    .modal-card-h { max-height: 90vh; max-height: 90dvh; }
+    .modal-img-h { max-height: 46vh; max-height: 46dvh; }
+    .modal-text-col-h { max-height: 44vh; max-height: 44dvh; }
+    .lightbox-img-h { max-height: 88vh; max-height: 88dvh; }
+    @media (min-width: 768px) {
+      .modal-img-h { max-height: 76vh; max-height: 76dvh; }
+      .modal-text-col-h { max-height: 90vh; max-height: 90dvh; }
+    }
+  </style>
+</head>
+<body class="bg-[#fbf6ec] text-stone-900">
+  <div id="canvas-container"></div>
+  <!-- Thanh tiêu đề & Điều hướng nhanh -->
+  <header class="light-lock fixed top-0 left-0 right-0 z-20 pointer-events-none p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+    <div class="pointer-events-auto bg-white/95 text-red-900 border border-amber-200/80 shadow-sm rounded-xl px-3.5 py-2 flex items-center gap-3 min-w-0 max-w-full">
+      <div class="w-2 h-8 shrink-0 rounded-full bg-gradient-to-b from-red-800 to-amber-500"></div>
+      <div class="min-w-0">
+        <h1 class="font-serif-title text-sm sm:text-base font-bold text-red-900 leading-tight break-words">Không Gian Văn Hóa Hồ Chí Minh</h1>
+      </div>
+    </div>
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-white/95 border border-stone-200 shadow-sm rounded-xl p-1 overflow-x-auto max-w-full">
+      <button id="nav-overview" onclick="setOverview()" class="px-3 py-1.5 rounded-lg bg-red-800 text-white text-xs font-semibold hover:bg-red-900 transition whitespace-nowrap">
+        Toàn cảnh
+      </button>
+      <button id="nav-wall-1" onclick="focusWall(1)" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-50 text-stone-700 text-xs font-semibold transition whitespace-nowrap">
+        (1890–1946)
+      </button>
+      <button id="nav-wall-2" onclick="focusWall(2)" class="px-2.5 py-1.5 rounded-lg hover:bg-amber-50 text-stone-700 text-xs font-semibold transition whitespace-nowrap">
+        (1946–1990)
+      </button>
+    </div>
+  </header>
+  <!-- Thanh điều hướng phía dưới -->
+  <footer class="light-lock fixed bottom-0 left-0 right-0 z-20 pointer-events-none p-3 sm:p-4 flex flex-col items-center gap-2">
+    <div class="bg-stone-900/75 text-white text-[11px] sm:text-xs px-3.5 py-1 rounded-full text-center max-w-full">
+      Kéo để xem • Chạm điểm sáng để mở tư liệu
+    </div>
+    <div class="pointer-events-auto bg-white/95 text-stone-800 border border-stone-200 shadow-lg rounded-2xl p-1.5 flex items-center gap-1.5">
+      <button id="btn-prev" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold transition whitespace-nowrap">← Trước</button>
+      <button id="btn-open-current" class="px-3.5 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+        Xem tư liệu (<span id="current-index-label">1/21</span>)
+      </button>
+      <button id="btn-next" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold transition whitespace-nowrap">Tiếp →</button>
+    </div>
+  </footer>
+  <!-- Popup 2D đọc tư liệu -->
+  <div id="modal-overlay" class="light-lock safari-blur-modal fixed inset-0 z-40 hidden items-center justify-center bg-stone-950/60 p-3 sm:p-5 opacity-0 transition-opacity duration-300">
+    <div id="modal-card" class="light-lock modal-card-h bg-[#fffdf9] text-stone-900 w-full max-w-5xl rounded-2xl shadow-[0_24px_70px_-15px_rgba(41,30,18,0.45)] border border-amber-300/70 overflow-hidden flex flex-col md:flex-row scale-95 opacity-0 transition-all duration-300 ease-out">
+      <div class="md:w-[58%] min-w-0 bg-[#f5f0e6] flex flex-col justify-center p-3 sm:p-4 border-b md:border-b-0 md:border-r border-amber-200/60">
+        <div class="flex-1 min-w-0 flex items-center justify-center min-h-[180px] sm:min-h-[200px]">
+          <div class="bg-white p-1.5 sm:p-2 rounded-lg border border-stone-200/90 shadow-[0_10px_28px_-8px_rgba(45,35,20,0.22)] ring-1 ring-amber-900/5 max-w-full flex items-center justify-center overflow-hidden">
+            <img id="modal-img" src="" alt="" decoding="async" draggable="false" title="Bấm để phóng to toàn màn hình" class="modal-img-safe modal-img-h object-contain w-auto h-auto max-w-full rounded-[4px] cursor-zoom-in transition-transform duration-200 hover:scale-[1.01]">
+          </div>
+        </div>
+        <p id="modal-caption" class="hidden text-xs text-stone-600 mt-2.5 italic text-center leading-relaxed px-2 min-w-0 [overflow-wrap:anywhere]"></p>
+      </div>
+      <div class="md:w-[42%] min-w-0 modal-text-col-h flex flex-col bg-[#fffdf9] text-stone-900">
+        <div class="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 border-b border-amber-200/50 min-w-0">
+          <div class="flex items-start justify-between gap-3 min-w-0">
+            <div class="min-w-0">
+              <div id="modal-badge" class="font-serif-title text-2xl sm:text-3xl font-black text-red-800 tracking-tight leading-none [overflow-wrap:anywhere]"></div>
+              <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-red-800 via-amber-500 to-amber-300/50 my-3"></div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span id="modal-counter" class="text-[11px] font-semibold tracking-widest text-amber-800/75 tabular-nums">01 / 21</span>
+              <button id="modal-close" aria-label="Đóng" class="w-8 h-8 rounded-full bg-[#f5f0e6] hover:bg-amber-100/80 border border-amber-200/80 text-stone-700 font-bold text-lg flex items-center justify-center transition">×</button>
+            </div>
+          </div>
+          <h2 id="modal-title" class="font-serif-title text-base sm:text-lg font-bold text-stone-900 leading-snug min-w-0 [overflow-wrap:anywhere]"></h2>
+        </div>
+        <div id="modal-content" class="px-5 py-4 sm:px-6 sm:py-5 overflow-y-auto custom-scroll text-sm sm:text-[15px] leading-7 text-stone-700 space-y-3.5 flex-1 min-w-0 min-h-0"></div>
+        <div class="px-5 py-3.5 sm:px-6 border-t border-amber-200/60 bg-[#faf6ee] flex items-center justify-between gap-2 shrink-0">
+          <button id="modal-prev" class="px-4 py-2 rounded-xl bg-[#fffdf9] border border-amber-300/80 hover:bg-amber-50 text-xs sm:text-sm font-semibold text-stone-700 transition whitespace-nowrap">← Trước</button>
+          <button id="modal-next" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-xs sm:text-sm font-semibold text-amber-50 transition shadow-sm whitespace-nowrap">Tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Lightbox phóng to ảnh toàn màn hình -->
+  <div id="lightbox-overlay" class="light-lock safari-blur-lightbox fixed inset-0 z-50 hidden flex-col items-center justify-center bg-stone-950/90 p-3 sm:p-6 opacity-0 transition-opacity duration-200">
+    <button id="lightbox-close" aria-label="Đóng ảnh phóng to" class="fixed top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-2xl leading-none flex items-center justify-center transition">×</button>
+    <img id="lightbox-img" src="" alt="" draggable="false" class="modal-img-safe lightbox-img-h max-w-[96vw] w-auto h-auto object-contain rounded-lg shadow-2xl cursor-zoom-out">
+    <p id="lightbox-caption" class="hidden text-xs sm:text-sm text-amber-50/90 mt-3 italic text-center max-w-3xl px-3 [overflow-wrap:anywhere]"></p>
+  </div>
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH ẢNH 2 VÁCH & 21 ĐIỂM BẤM HOTSPOT
+    // =========================================================================
+    const isFileProtocol = window.location.protocol === 'file:';
+    const WALL_IMAGES = {
+      1: "/assets/aistudio/vach_1_f4308eab.webp",
+      2: "/assets/aistudio/vach_2_c7c72ea9.webp"
+    };
+    const WALL_IMAGE_CANDIDATES = {
+      1: isFileProtocol
+        ? ["./public/assets/aistudio/vach_1_f4308eab.webp", "./assets/aistudio/vach_1_f4308eab.webp", "/assets/aistudio/vach_1_f4308eab.webp"]
+        : ["/assets/aistudio/vach_1_f4308eab.webp", "./public/assets/aistudio/vach_1_f4308eab.webp", "./assets/aistudio/vach_1_f4308eab.webp"],
+      2: isFileProtocol
+        ? ["./public/assets/aistudio/vach_2_c7c72ea9.webp", "./assets/aistudio/vach_2_c7c72ea9.webp", "/assets/aistudio/vach_2_c7c72ea9.webp"]
+        : ["/assets/aistudio/vach_2_c7c72ea9.webp", "./public/assets/aistudio/vach_2_c7c72ea9.webp", "./assets/aistudio/vach_2_c7c72ea9.webp"]
+    };
+    const resolvedWallImageUrls = {
+      1: WALL_IMAGE_CANDIDATES[1][0],
+      2: WALL_IMAGE_CANDIDATES[2][0]
+    };
+
+    const WALL_HEIGHT = 8.0;
+    const WALL_WIDTH = 16.0; // Tỷ lệ 2:1 khớp với 2 ảnh banner bạn gửi
+    const HINGE_X = 2.0;
+    // Tọa độ % (0–100): xPercent từ trái sang phải, yPercent từ trên xuống dưới
+    // Bạn có thể thêm trường popupImage: "./public/assets/..." cho từng mục nếu muốn hiện ảnh nét riêng
+    const HOTSPOTS = [
+      // ==================== VÁCH 1 (1890 – 1946) ====================
+      {
+        id: "v1-01", wall: 1, xPercent: 15.1, yPercent: 91.5, wPercent: 12.7, hPercent: 14.0,
+        year: "1890",
+        title: "Quê hương Làng Sen (19/5/1890)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Người được sinh ra tại làng Kim Liên, xã Nam Liên (nay là xã Kim Liên), huyện Nam Đàn, tỉnh Nghệ An, lấy tên Nguyễn Sinh Cung.\n\nẢnh: Làng Sen quê Bác."
+      },
+      {
+        id: "v1-02", wall: 1, xPercent: 31.2, yPercent: 34.0, wPercent: 16.1, hPercent: 18.4,
+        year: "1907–1908",
+        title: "Thời niên thiếu tại Trường Quốc học Huế",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Người lấy tên là Nguyễn Tất Thành và vào học tại Quốc học Huế.\n\nẢnh: Trường Quốc học Huế là ngôi trường mà người thanh niên yêu nước Nguyễn Tất Thành - Chủ tịch Hồ Chí Minh từng theo học vào những năm đầu thế kỷ XX."
+      },
+      {
+        id: "v1-03", wall: 1, xPercent: 29.0, yPercent: 63.8, wPercent: 11.5, hPercent: 16.5,
+        year: "1910",
+        title: "Dạy học tại Trường Dục Thanh (Phan Thiết)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Trên đường vào Sài Gòn, Người dừng chân tại Phan Thiết và làm thầy giáo dạy học tại Trường Dục Thanh.\n\nẢnh: Trường Dục Thanh, nơi Bác sống và dạy học tại Thành phố Phan Thiết, tỉnh Bình Thuận."
+      },
+      {
+        id: "v1-04", wall: 1, xPercent: 33.4, yPercent: 82.5, wPercent: 20.2, hPercent: 16.8,
+        year: "1911",
+        title: "Rời Bến Nhà Rồng tìm đường cứu nước (5/6/1911)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Người lên tàu Amiral Latouche - Tréville rời bến Nhà Rồng (Sài Gòn) lên đường sang các nước phương Tây tìm đường cứu nước, với tên gọi Văn Ba.\n\nẢnh: Bến Nhà Rồng, tên chính thức là Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh."
+      },
+      {
+        id: "v1-05", wall: 1, xPercent: 46.2, yPercent: 37.8, wPercent: 9.3, hPercent: 29.3,
+        year: "1919",
+        title: "Bản Yêu sách của Nhân dân An Nam",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Ngày 18-6-1919: Người lấy tên Nguyễn Ái Quốc và gửi đến Hội nghị hòa bình Versailles Bản “Yêu sách của Nhân dân An Nam”."
+      },
+      {
+        id: "v1-06", wall: 1, xPercent: 59.5, yPercent: 35.2, wPercent: 11.9, hPercent: 17.5,
+        year: "1920",
+        title: "Đại hội Tours (Pháp)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Nguyễn Ái Quốc dự Đại hội Toàn quốc lần thứ XVIII Đảng Xã hội Pháp tại Thành phố Tours, tại đó Đại hội bỏ phiếu tán thành Quốc tế Cộng sản.\n\nẢnh: Nguyễn Ái Quốc tại Đại hội toàn quốc lần thứ XVIII Đảng Xã hội Pháp năm 1920."
+      },
+      {
+        id: "v1-07", wall: 1, xPercent: 50.8, yPercent: 62.0, wPercent: 13.5, hPercent: 13.6,
+        year: "1921",
+        title: "Hội Liên hiệp các dân tộc thuộc địa & Báo Le Paria",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Nguyễn Ái Quốc tham gia thành lập Hội Liên hiệp các dân tộc thuộc địa Pháp; xuất bản tờ báo “Le Paria” (Người cùng khổ) ở Pháp (1922).\n\nẢnh: Chân dung Nhà báo Nguyễn Ái Quốc và một trong những số báo của tờ “Le Paria”."
+      },
+      {
+        id: "v1-08", wall: 1, xPercent: 59.5, yPercent: 89.2, wPercent: 11.9, hPercent: 15.5,
+        year: "1927",
+        title: "Tác phẩm Đường cách mệnh",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Tác phẩm “Đường cách mệnh” của Người được xuất bản, là kim chỉ nam cho đường lối cách mạng Việt Nam."
+      },
+      {
+        id: "v1-09", wall: 1, xPercent: 73.9, yPercent: 20.5, wPercent: 12.0, hPercent: 18.6,
+        year: "1930",
+        title: "Hội nghị thành lập Đảng Cộng sản Việt Nam (3/2/1930)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Nguyễn Ái Quốc chủ tọa Hội nghị thành lập Đảng họp tại Cửu Long (gần Hồng Kông). Hội nghị đã thông qua Chính cương vắn tắt, Sách lược vắn tắt, Điều lệ Đảng do chính Người soạn thảo và thống nhất 3 tổ chức Cộng sản Việt Nam lấy tên gọi là Đảng Cộng sản Việt Nam.\n\nẢnh: Tranh ký họa tái hiện Hội nghị thành lập Đảng Cộng sản Việt Nam vào ngày 3-2-1930 tại Cửu Long (gần Hồng Kông - Trung Quốc), do Nguyễn Ái Quốc làm chủ tọa."
+      },
+      {
+        id: "v1-10", wall: 1, xPercent: 73.9, yPercent: 71.0, wPercent: 12.0, hPercent: 17.0,
+        year: "1941",
+        title: "Trở về Tổ quốc trực tiếp lãnh đạo cách mạng (28/1/1941)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Nguyễn Ái Quốc về nước tiếp tục lãnh đạo phong trào cách mạng sau 30 năm bôn ba tìm đường cứu nước.\n\nẢnh: Bác Hồ làm việc tại chiến khu Việt Bắc trong thời kỳ kháng chiến chống Pháp."
+      },
+      {
+        id: "v1-11", wall: 1, xPercent: 89.9, yPercent: 38.0, wPercent: 14.6, hPercent: 20.4,
+        year: "1942–1943",
+        title: "Tập thơ Nhật ký trong tù",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Người bị chính quyền Tưởng Giới Thạch bắt giam tại các nhà lao ở tỉnh Quảng Tây (Trung Quốc). Trong thời gian này, Bác viết tập thơ “Ngục trung nhật ký” (Nhật ký trong tù), gồm 134 bài theo thể Đường luật.\n\nẢnh: Tập thơ “Nhật ký trong tù” của Chủ tịch Hồ Chí Minh đã được dịch ra hàng chục ngôn ngữ trên khắp thế giới."
+      },
+      {
+        id: "v1-12", wall: 1, xPercent: 93.7, yPercent: 62.2, wPercent: 9.0, hPercent: 18.5,
+        year: "1945",
+        title: "Đọc bản Tuyên ngôn Độc lập (2/9/1945)",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Tại Quảng trường Ba Đình (Hà Nội), thay mặt Chính phủ lâm thời, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.\n\nẢnh: Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập."
+      },
+      {
+        id: "v1-13", wall: 1, xPercent: 89.9, yPercent: 90.1, wPercent: 14.6, hPercent: 13.8,
+        year: "1946",
+        title: "Quốc hội khóa I bầu làm Chủ tịch nước",
+        source: "Vách 1 • Tư liệu lịch sử",
+        content: "Tại kỳ họp thứ nhất Quốc hội khóa I, Người được bầu làm Chủ tịch nước Việt Nam Dân chủ Cộng hòa.\n\nẢnh: Chính phủ nước Việt Nam Dân chủ Cộng hòa được Quốc hội khóa I, kỳ họp thứ hai, tháng 11-1946 bầu ra."
+      },
+      // ==================== VÁCH 2 (1946 – 1990 & BÁO CHÍ) ====================
+      {
+        id: "v2-01", wall: 2, xPercent: 7.6, yPercent: 20.2, wPercent: 10.8, hPercent: 18.0,
+        year: "1946",
+        title: "Lời kêu gọi toàn quốc kháng chiến (19/12/1946)",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Hồ Chủ tịch ra Lời kêu gọi toàn quốc kháng chiến, chống thực dân Pháp xâm lược, bảo vệ độc lập, tự do của Tổ quốc, bảo vệ và phát triển những thành quả của Cách mạng Tháng Tám.\n\nẢnh: Bút tích “Lời kêu gọi toàn quốc kháng chiến” của Hồ Chủ tịch."
+      },
+      {
+        id: "v2-02", wall: 2, xPercent: 8.7, yPercent: 55.5, wPercent: 13.4, hPercent: 22.0,
+        year: "1951",
+        title: "Đại hội lần thứ II của Đảng",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Tại Đại hội lần thứ II của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng.\n\nẢnh: Đại hội Đại biểu toàn quốc lần thứ II họp từ ngày 11 đến 19.2.1951 tại Chiêm Hóa, Tuyên Quang."
+      },
+      {
+        id: "v2-03", wall: 2, xPercent: 29.5, yPercent: 32.0, wPercent: 24.6, hPercent: 14.0,
+        year: "1953–1954",
+        title: "Chiến thắng lịch sử Điện Biên Phủ",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Dưới sự lãnh đạo của Trung ương Đảng, đứng đầu là Chủ tịch Hồ Chí Minh, cuộc kháng chiến của nhân dân Việt Nam chống thực dân Pháp xâm lược đã giành được thắng lợi to lớn, kết thúc bằng chiến thắng Điện Biên Phủ “lừng lẫy năm châu, chấn động địa cầu”.\n\nẢnh: Bộ chỉ huy Chiến dịch Điện Biên Phủ - Chủ tịch Hồ Chí Minh (giữa), Đại tướng, Tổng Tư lệnh Võ Nguyên Giáp (ngoài cùng bên phải) và các đồng chí trong Bộ Chỉ huy chiến dịch; Chiến thắng Điện Biên Phủ ngày 7-5-1954 đi vào lịch sử."
+      },
+      {
+        id: "v2-04", wall: 2, xPercent: 29.5, yPercent: 59.5, wPercent: 24.6, hPercent: 19.4,
+        year: "1965",
+        title: "Bút tích Di chúc của Chủ tịch Hồ Chí Minh",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Năm 1965, Chủ tịch Hồ Chí Minh bắt đầu viết Di chúc.\n\nẢnh: Bút tích Di chúc của Chủ tịch Hồ Chí Minh."
+      },
+      {
+        id: "v2-05", wall: 2, xPercent: 51.5, yPercent: 20.2, wPercent: 16.0, hPercent: 18.0,
+        year: "1960",
+        title: "Đại hội lần thứ III của Đảng",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Tại Đại hội lần thứ III của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng Lao động Việt Nam.\n\nẢnh: Tại Đại hội lần thứ III của Đảng Lao động Việt Nam năm 1960."
+      },
+      {
+        id: "v2-06", wall: 2, xPercent: 61.0, yPercent: 49.0, wPercent: 14.9, hPercent: 15.0,
+        year: "1969",
+        title: "Ngày 2/9/1969 — Tiếc thương vô hạn",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Chủ tịch Hồ Chí Minh qua đời trong sự tiếc nuối của dân tộc Việt Nam và nhân dân thế giới."
+      },
+      {
+        id: "v2-07", wall: 2, xPercent: 59.8, yPercent: 87.5, wPercent: 17.3, hPercent: 18.0,
+        year: "1990",
+        title: "UNESCO vinh danh Danh nhân văn hóa thế giới",
+        source: "Vách 2 • Tư liệu lịch sử",
+        content: "Chủ tịch Hồ Chí Minh được UNESCO phong tặng danh hiệu “Anh hùng giải phóng dân tộc, Danh nhân văn hóa thế giới”.\n\nẢnh: Công viên Tượng đài Chủ tịch Hồ Chí Minh (Quận 1, TP.HCM)."
+      },
+      {
+        id: "v2-08", wall: 2, xPercent: 87.5, yPercent: 32.5, wPercent: 20.0, hPercent: 44.0,
+        year: "BÁO CHÍ",
+        title: "Bác Hồ với Báo chí Cách mạng Việt Nam",
+        source: "Vách 2 • Tư liệu TTXVN",
+        content: "Hồ Chí Minh — Người thầy vĩ đại của những người làm báo cách mạng Việt Nam.\n\nTại Đại hội lần thứ III những người viết báo Việt Nam, Chủ tịch Hồ Chí Minh căn dặn: “Cán bộ báo chí cũng là chiến sĩ cách mạng. Cây bút, trang giấy là vũ khí sắc bén” (8-9-1962).\n\nẢnh: Chủ tịch Hồ Chí Minh với các nhà báo và nhân viên phục vụ Đại hội Đảng toàn quốc lần thứ III (9-1960) • Ảnh tư liệu Thông tấn xã Việt Nam."
+      }
+    ];
+    // =========================================================================
+    // 2. HÀM TẠO TEXTURE SÂN ĐÁ, AO SEN, LÁ SEN & FALLBACK TƯỜNG
+    // =========================================================================
+    const loadedWallImages = { 1: null, 2: null };
+    function createFallbackWallTexture(wallNum) {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ece6da';
+      ctx.fillRect(0, 0, 1024, 512);
+      ctx.strokeStyle = '#8b1a1a';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(12, 12, 1000, 488);
+      ctx.fillStyle = '#57534e';
+      ctx.font = 'bold 34px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Đang tải ảnh Vách ${wallNum}...`, 512, 240);
+      ctx.font = '22px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Vui lòng kiểm tra tệp ảnh trong thư mục public/assets/aistudio/', 512, 290);
+      return new THREE.CanvasTexture(c);
+    }
+    function createStoneDeckTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#8a7e72';
+      ctx.fillRect(0, 0, 512, 512);
+      const tones = ['#918579', '#85796d', '#8c8074', '#94887c'];
+      for (let r = 0; r < 2; r++) {
+        for (let col = 0; col < 2; col++) {
+          ctx.fillStyle = tones[r * 2 + col];
+          ctx.fillRect(col * 256 + 2, r * 256 + 2, 252, 252);
+        }
+      }
+      ctx.strokeStyle = '#6f6459';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(0, 0, 512, 512);
+      ctx.beginPath();
+      ctx.moveTo(256, 0); ctx.lineTo(256, 512);
+      ctx.moveTo(0, 256); ctx.lineTo(512, 256);
+      ctx.stroke();
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(8, 3);
+      return tex;
+    }
+    function createPondWaterTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#2e6963';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 80; i++) {
+        ctx.strokeStyle = 'rgba(180, 230, 220, 0.08)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(Math.random() * 512, Math.random() * 512, 18 + Math.random() * 45, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(11, 10);
+      return tex;
+    }
+    function createLotusLeafTexture(isYoung = false, hasDew = false) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const cx = 128, cy = 128;
+      const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 122);
+      if (isYoung) {
+        grad.addColorStop(0, '#84cc76');
+        grad.addColorStop(0.55, '#52a35c');
+        grad.addColorStop(1, '#317541');
+      } else {
+        grad.addColorStop(0, '#62a367');
+        grad.addColorStop(0.55, '#357847');
+        grad.addColorStop(1, '#1e4d2d');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      // Mép lá lượn sóng tự nhiên + khía chữ V đặc trưng của lá sen
+      const startA = 0.24, endA = Math.PI * 2 - 0.16;
+      for (let a = startA; a <= endA; a += 0.08) {
+        const r = 114 + Math.sin(a * 9) * 4.5 + Math.cos(a * 5) * 2.5;
+        ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      // Viền mép lá sáng nhẹ
+      ctx.strokeStyle = isYoung ? 'rgba(210, 245, 190, 0.35)' : 'rgba(155, 215, 165, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Gân lá tỏa từ tâm với nhánh phụ
+      ctx.strokeStyle = isYoung ? 'rgba(220, 250, 200, 0.45)' : 'rgba(180, 230, 175, 0.38)';
+      for (let a = startA + 0.22; a < endA - 0.18; a += 0.36) {
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        const rEnd = 108 + Math.sin(a * 9) * 3;
+        const mx = cx + Math.cos(a) * rEnd * 0.6;
+        const my = cy + Math.sin(a) * rEnd * 0.6;
+        ctx.lineTo(cx + Math.cos(a) * rEnd, cy + Math.sin(a) * rEnd);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(mx, my);
+        ctx.lineTo(cx + Math.cos(a + 0.14) * rEnd * 0.88, cy + Math.sin(a + 0.14) * rEnd * 0.88);
+        ctx.moveTo(mx, my);
+        ctx.lineTo(cx + Math.cos(a - 0.14) * rEnd * 0.88, cy + Math.sin(a - 0.14) * rEnd * 0.88);
+        ctx.stroke();
+      }
+      // Giọt nước lấp lánh trên mặt lá
+      if (hasDew) {
+        const drops = [[92, 98, 6], [156, 148, 5], [112, 168, 4]];
+        drops.forEach(([dx, dy, dr]) => {
+          const dGrad = ctx.createRadialGradient(dx - 1.5, dy - 1.5, 1, dx, dy, dr);
+          dGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+          dGrad.addColorStop(0.55, 'rgba(205, 245, 255, 0.7)');
+          dGrad.addColorStop(1, 'rgba(40, 100, 90, 0.25)');
+          ctx.fillStyle = dGrad;
+          ctx.beginPath();
+          ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createLotusPetalTexture(isDeep = false) {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 256;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 256, 0, 0);
+      if (isDeep) {
+        grad.addColorStop(0, '#fff5f8');
+        grad.addColorStop(0.35, '#f9a8d4');
+        grad.addColorStop(0.78, '#ec4899');
+        grad.addColorStop(1, '#be185d');
+      } else {
+        grad.addColorStop(0, '#fff9fb');
+        grad.addColorStop(0.38, '#fbcfe8');
+        grad.addColorStop(0.8, '#f472b6');
+        grad.addColorStop(1, '#db2777');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 128, 256);
+      // Vân cánh sen mảnh chạy dọc cánh hoa
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 1.2;
+      for (let i = -4; i <= 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(64 + i * 5, 256);
+        ctx.quadraticCurveTo(64 + i * 13, 128, 64 + i * 4, 0);
+        ctx.stroke();
+      }
+      return new THREE.CanvasTexture(c);
+    }
+    // Tự cắt vùng ảnh tương ứng trên vách để hiển thị trong Popup (kèm đệm an toàn 6% mỗi cạnh)
+    function cropHotspotPreview(item) {
+      const img = loadedWallImages[item.wall];
+      if (!img) return resolvedWallImageUrls[item.wall] || WALL_IMAGES[item.wall] || "";
+      try {
+        const c = document.createElement('canvas');
+        const padW = item.wPercent * 0.06;
+        const padH = item.hPercent * 0.06;
+        const sx = Math.max(0, ((item.xPercent - item.wPercent / 2 - padW) / 100) * img.width);
+        const sy = Math.max(0, ((item.yPercent - item.hPercent / 2 - padH) / 100) * img.height);
+        const ex = Math.min(img.width, ((item.xPercent + item.wPercent / 2 + padW) / 100) * img.width);
+        const ey = Math.min(img.height, ((item.yPercent + item.hPercent / 2 + padH) / 100) * img.height);
+        const sw = Math.max(1, ex - sx);
+        const sh = Math.max(1, ey - sy);
+        const minDim = Math.min(sw, sh);
+        const scaleUp = minDim < 200 ? 200 / minDim : 1;
+        c.width = Math.round(sw * scaleUp);
+        c.height = Math.round(sh * scaleUp);
+        c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.92);
+      } catch (e) {
+        return resolvedWallImageUrls[item.wall] || WALL_IMAGES[item.wall] || "";
+      }
+    }
+    // =========================================================================
+    // 3. KHỞI TẠO KHÔNG GIAN 3D: AO SEN SÁNG TRONG + SÂN ĐÁ + 2 VÁCH GÓC 120°
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    function getViewportSize() {
+      const w = container.clientWidth || window.innerWidth || 1;
+      const h = container.clientHeight || window.innerHeight || 1;
+      return { w, h };
+    }
+    const initSize = getViewportSize();
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xfbf6ec);
+    scene.fog = new THREE.Fog(0xfbf6ec, 14, 34);
+    const camera = new THREE.PerspectiveCamera(45, initSize.w / initSize.h, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initSize.w, initSize.h, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    container.appendChild(renderer.domElement);
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+    }, false);
+
+    // Ánh sáng trắng ấm trong trẻo: HemisphereLight ấm + DirectionalLight nắng xiên + Ambient fill nhẹ
+    const hemiLight = new THREE.HemisphereLight(0xfffdf7, 0xd6e6df, 1.05);
+    hemiLight.position.set(0, 20, 0);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xfff6e5, 0.65);
+    dirLight.position.set(6, 18, 14);
+    scene.add(dirLight);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+    // Mặt nước ao sen thu gọn ôm quanh 2 vách, mịn và có độ bóng phản chiếu nhẹ
+    const pondWater = new THREE.Mesh(
+      new THREE.PlaneGeometry(42, 36),
+      new THREE.MeshStandardMaterial({
+        map: createPondWaterTexture(),
+        roughness: 0.14,
+        metalness: 0.22
+      })
+    );
+    pondWater.rotation.x = -Math.PI / 2;
+    pondWater.position.set(-1.5, -0.28, 7.5);
+    scene.add(pondWater);
+
+    const stoneDeckMat = new THREE.MeshStandardMaterial({ map: createStoneDeckTexture(), roughness: 0.72 });
+    const pebbleMat = new THREE.MeshStandardMaterial({ color: 0xa89f94, roughness: 0.65 });
+    const textureLoader = new THREE.TextureLoader();
+    if (!isFileProtocol) {
+      textureLoader.setCrossOrigin('');
+    }
+    const maxAnisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
+    function loadWallTextureWithFallback(wallNum, mat, candidateIdx = 0) {
+      const candidates = WALL_IMAGE_CANDIDATES[wallNum] || [WALL_IMAGES[wallNum]];
+      if (candidateIdx >= candidates.length) return;
+      const url = candidates[candidateIdx];
+      textureLoader.load(
+        url,
+        (tex) => {
+          tex.anisotropy = maxAnisotropy;
+          tex.needsUpdate = true;
+          mat.map = tex;
+          mat.needsUpdate = true;
+          loadedWallImages[wallNum] = tex.image;
+          resolvedWallImageUrls[wallNum] = url;
+          // Nếu người dùng đã mở Popup trước khi ảnh vách kịp tải xong, tự động cập nhật sang ảnh cắt sắc nét
+          const openModalEl = document.getElementById('modal-overlay');
+          if (openModalEl && !openModalEl.classList.contains('hidden')) {
+            const activeItem = HOTSPOTS[currentIndex];
+            if (activeItem && activeItem.wall === wallNum && !activeItem.popupImage) {
+              const cropped = cropHotspotPreview(activeItem);
+              const modalImgEl = document.getElementById('modal-img');
+              if (modalImgEl) modalImgEl.src = cropped;
+              const openLightboxEl = document.getElementById('lightbox-overlay');
+              const openLightboxImg = document.getElementById('lightbox-img');
+              if (openLightboxEl && !openLightboxEl.classList.contains('hidden') && openLightboxImg) {
+                openLightboxImg.src = cropped;
+              }
+            }
+          }
+        },
+        undefined,
+        () => {
+          loadWallTextureWithFallback(wallNum, mat, candidateIdx + 1);
+        }
+      );
+    }
+
+    function buildWallPanel(wallNum, group) {
+      const mat = new THREE.MeshBasicMaterial({ map: createFallbackWallTexture(wallNum) });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(WALL_WIDTH, WALL_HEIGHT), mat);
+      mesh.position.y = WALL_HEIGHT / 2;
+      group.add(mesh);
+      // Nạp ảnh thật của người dùng (hỗ trợ cả đường dẫn web và mở trực tiếp file://)
+      loadWallTextureWithFallback(wallNum, mat, 0);
+      // Sân đá nổi thu gọn ôm sát chân tường
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(WALL_WIDTH + 0.6, 0.32, 3.2), stoneDeckMat);
+      deck.position.set(0, -0.16, 1.45);
+      group.add(deck);
+      // Đá cuội bo tròn dọc mép bệ đá tiếp giáp mặt nước
+      for (let px = -WALL_WIDTH / 2; px <= WALL_WIDTH / 2; px += 0.95) {
+        const pebble = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22 + ((Math.abs(px * 7) % 3) * 0.04), 1), pebbleMat);
+        pebble.scale.set(1.3, 0.55, 0.9);
+        pebble.position.set(px + (Math.sin(px * 3) * 0.12), -0.22, 3.08 + Math.cos(px * 2) * 0.08);
+        pebble.rotation.y = px;
+        group.add(pebble);
+      }
+    }
+
+    // Vách 1 (Trái - Chính)
+    const wall1Group = new THREE.Group();
+    wall1Group.position.set(HINGE_X - WALL_WIDTH / 2, 0, 0);
+    scene.add(wall1Group);
+    buildWallPanel(1, wall1Group);
+
+    // Vách 2 (Phải - Góc mở 120°)
+    const ANGLE_RAD = Math.PI / 3;
+    const wall2Group = new THREE.Group();
+    wall2Group.position.set(
+      HINGE_X + (WALL_WIDTH / 2) * Math.cos(ANGLE_RAD),
+      0,
+      (WALL_WIDTH / 2) * Math.sin(ANGLE_RAD)
+    );
+    wall2Group.rotation.y = -ANGLE_RAD;
+    scene.add(wall2Group);
+    buildWallPanel(2, wall2Group);
+
+    // Trụ viền vàng đồng tại góc nối 120°
+    const cornerPillar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.14, WALL_HEIGHT, 16),
+      new THREE.MeshStandardMaterial({ color: 0xb08948, roughness: 0.35, metalness: 0.25 })
+    );
+    cornerPillar.position.set(HINGE_X, WALL_HEIGHT / 2, 0.02);
+    scene.add(cornerPillar);
+
+    // =========================================================================
+    // 4. TIỂU CẢNH AO SEN 3D CHÂN THỰC & DÀY ĐẶC (INSTANCED LEAVES + CLUSTERED LOTUS)
+    // =========================================================================
+    const leafMatMature = new THREE.MeshStandardMaterial({ map: createLotusLeafTexture(false, false), alphaTest: 0.35, roughness: 0.55, side: THREE.DoubleSide });
+    const leafMatYoung = new THREE.MeshStandardMaterial({ map: createLotusLeafTexture(true, false), alphaTest: 0.35, roughness: 0.5, side: THREE.DoubleSide });
+    const leafMatDew = new THREE.MeshStandardMaterial({ map: createLotusLeafTexture(false, true), alphaTest: 0.35, roughness: 0.42, side: THREE.DoubleSide });
+
+    const petalMat = new THREE.MeshStandardMaterial({
+      map: createLotusPetalTexture(false),
+      roughness: 0.45,
+      emissive: 0x3b0722,
+      emissiveIntensity: 0.08,
+      side: THREE.DoubleSide
+    });
+    const petalDeepMat = new THREE.MeshStandardMaterial({
+      map: createLotusPetalTexture(true),
+      roughness: 0.45,
+      emissive: 0x3b0722,
+      emissiveIntensity: 0.08,
+      side: THREE.DoubleSide
+    });
+    const podMat = new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.55 });
+    const stamenMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, emissive: 0x713f12, emissiveIntensity: 0.12 });
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x3f7a44, roughness: 0.65 });
+
+    const floatingLotuses = [];
+    const waterRipples = [];
+
+    // Tạo hình học cánh hoa sen thon nhọn, khum lòng máng tự nhiên
+    function createCurvedPetalGeo() {
+      const segU = 6, segV = 7;
+      const geo = new THREE.PlaneGeometry(1, 1, segU, segV);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const u = pos.getX(i) * 2; // -1 .. 1
+        const v = pos.getY(i) + 0.5; // 0 (gốc) .. 1 (đầu cánh)
+        const widthProfile = Math.sin(Math.PI * Math.pow(v, 0.72)) * 0.21;
+        const x = u * widthProfile;
+        const y = v * 0.56;
+        // Khum lòng máng theo chiều ngang + cong mềm theo chiều dài
+        const cup = (1 - u * u) * 0.075 * Math.sin(Math.PI * v);
+        const arch = Math.sin(Math.PI * v) * 0.065;
+        const z = cup + arch;
+        pos.setXYZ(i, x, y, z);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+    const curvedPetalGeo = createCurvedPetalGeo();
+
+    // Tạo hình học lá sen hơi lượn sóng nhẹ ở mép
+    function createWavyLeafGeo() {
+      const geo = new THREE.PlaneGeometry(1, 1, 6, 6);
+      geo.rotateX(-Math.PI / 2);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), z = pos.getZ(i);
+        const r = Math.hypot(x, z);
+        const ang = Math.atan2(z, x);
+        pos.setY(i, Math.sin(ang * 6) * 0.028 * r + r * r * 0.02);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+    const wavyLeafGeo = createWavyLeafGeo();
+
+    // Tạo cuống sen cong nhẹ
+    function createCurvedStemGeo() {
+      const curve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0.04, 0.5, 0.02),
+        new THREE.Vector3(0, 1, 0)
+      );
+      return new THREE.TubeGeometry(curve, 6, 0.022, 5, false);
+    }
+    const curvedStemGeo = createCurvedStemGeo();
+    const podGeo = new THREE.CylinderGeometry(0.105, 0.055, 0.085, 9);
+    const stamenDotGeo = new THREE.SphereGeometry(0.018, 5, 5);
+
+    function createLotusFlower(scale = 1, mode = 'full', stemHeight = 0.25) {
+      const group = new THREE.Group();
+      // Cuống sen nối từ mặt nước lên đài hoa
+      const stem = new THREE.Mesh(curvedStemGeo, stemMat);
+      stem.scale.set(1, Math.max(0.12, stemHeight), 1);
+      stem.position.y = -stemHeight;
+      group.add(stem);
+
+      const head = new THREE.Group();
+      if (mode === 'bud') {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const p = new THREE.Mesh(curvedPetalGeo, petalDeepMat);
+          p.scale.set(0.78, 0.85, 0.8);
+          p.rotation.order = 'YXZ';
+          p.rotation.y = a;
+          p.rotation.x = 0.14 + (i % 2) * 0.05;
+          head.add(p);
+        }
+      } else {
+        const layers = mode === 'half'
+          ? [
+              { count: 7, tilt: 0.62, s: 0.94, mat: petalMat, off: 0 },
+              { count: 6, tilt: 0.36, s: 0.84, mat: petalDeepMat, off: 0.26 },
+              { count: 5, tilt: 0.18, s: 0.72, mat: petalMat, off: 0.5 }
+            ]
+          : [
+              { count: 8, tilt: 1.06, s: 1.05, mat: petalMat, off: 0 },
+              { count: 8, tilt: 0.76, s: 0.96, mat: petalDeepMat, off: 0.39 },
+              { count: 6, tilt: 0.48, s: 0.84, mat: petalMat, off: 0.2 },
+              { count: 5, tilt: 0.24, s: 0.7, mat: petalDeepMat, off: 0.55 }
+            ];
+        layers.forEach((l) => {
+          for (let i = 0; i < l.count; i++) {
+            const a = (i / l.count) * Math.PI * 2 + l.off;
+            const p = new THREE.Mesh(curvedPetalGeo, l.mat);
+            p.scale.set(l.s, l.s, l.s);
+            p.rotation.order = 'YXZ';
+            p.rotation.y = a;
+            p.rotation.x = l.tilt;
+            p.position.set(Math.sin(a) * 0.04, 0.01, Math.cos(a) * 0.04);
+            head.add(p);
+          }
+        });
+        // Gương sen xanh vàng + vòng nhụy vàng nhỏ li ti
+        const pod = new THREE.Mesh(podGeo, podMat);
+        pod.position.y = 0.12;
+        head.add(pod);
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          const st = new THREE.Mesh(stamenDotGeo, stamenMat);
+          st.position.set(Math.cos(a) * 0.115, 0.155, Math.sin(a) * 0.115);
+          head.add(st);
+        }
+      }
+      head.scale.setScalar(scale);
+      group.add(head);
+      return group;
+    }
+
+    function isInsideDeck(x, z) {
+      if (x > HINGE_X - WALL_WIDTH - 0.65 && x < HINGE_X + 0.65 && z > -0.6 && z < 3.45) return true;
+      const dx = x - HINGE_X, dz = z;
+      const lx = dx * Math.cos(ANGLE_RAD) + dz * Math.sin(ANGLE_RAD);
+      const lz = -dx * Math.sin(ANGLE_RAD) + dz * Math.cos(ANGLE_RAD);
+      if (lx > -0.65 && lx < WALL_WIDTH + 0.65 && lz > -0.6 && lz < 3.45) return true;
+      return false;
+    }
+
+    const rippleGeo = new THREE.RingGeometry(0.55, 0.62, 24);
+    let seed = 42;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+    // Danh sách các cụm tự nhiên tập trung ấm cúng, gần bệ đá quanh 2 vách tường
+    const clusterCenters = [
+      [-11.2, 4.8], [-8.4, 5.8], [-5.4, 4.8], [-2.4, 6.0], [0.6, 5.2],
+      [-12.0, 8.0], [-9.0, 9.2], [-5.8, 8.2], [-2.8, 9.6], [0.9, 8.6],
+      [-13.2, 4.6], [-13.4, 7.2], [3.4, 7.2], [5.8, 10.0], [7.2, 12.2],
+      [3.8, 11.6], [-0.8, 11.6], [-6.8, 11.8]
+    ];
+
+    const leafTransforms = [[], [], []]; // mature, young, dew
+    const elevatedStems = [];
+
+    // Phân bổ 145 lá sen theo cụm & xen kẽ mặt hồ
+    for (let i = 0; i < 145; i++) {
+      let x, z;
+      if (i < 110) {
+        const c = clusterCenters[i % clusterCenters.length];
+        const ang = rand() * Math.PI * 2;
+        const dist = 0.3 + rand() * 2.3;
+        x = c[0] + Math.cos(ang) * dist;
+        z = c[1] + Math.sin(ang) * dist;
+      } else {
+        x = -14 + rand() * 23;
+        z = 3.2 + rand() * 12;
+      }
+      if (isInsideDeck(x, z)) continue;
+      const isTallLeaf = rand() < 0.24;
+      const y = isTallLeaf ? (-0.06 + rand() * 0.28) : (-0.255 + rand() * 0.02);
+      const s = 0.95 + rand() * 1.25;
+      const rotY = rand() * Math.PI * 2;
+      const tiltX = isTallLeaf ? (rand() - 0.5) * 0.22 : 0;
+      const tiltZ = isTallLeaf ? (rand() - 0.5) * 0.22 : 0;
+      const bucket = rand() < 0.32 ? 1 : (rand() < 0.25 ? 2 : 0);
+      leafTransforms[bucket].push({ x, y, z, s, rotY, tiltX, tiltZ });
+      if (isTallLeaf) {
+        elevatedStems.push({ x, z, h: y + 0.28 });
+      }
+    }
+
+    const dummy = new THREE.Object3D();
+    [leafMatMature, leafMatYoung, leafMatDew].forEach((mat, bIdx) => {
+      const list = leafTransforms[bIdx];
+      if (!list.length) return;
+      const inst = new THREE.InstancedMesh(wavyLeafGeo, mat, list.length);
+      list.forEach((d, idx) => {
+        dummy.position.set(d.x, d.y, d.z);
+        dummy.rotation.set(d.tiltX, d.rotY, d.tiltZ);
+        dummy.scale.set(d.s, 1, d.s);
+        dummy.updateMatrix();
+        inst.setMatrixAt(idx, dummy.matrix);
+      });
+      inst.instanceMatrix.needsUpdate = true;
+      scene.add(inst);
+    });
+
+    if (elevatedStems.length) {
+      const stemInst = new THREE.InstancedMesh(curvedStemGeo, stemMat, elevatedStems.length);
+      elevatedStems.forEach((st, idx) => {
+        dummy.position.set(st.x, -0.28, st.z);
+        dummy.rotation.set(0, rand() * Math.PI * 2, 0);
+        dummy.scale.set(0.85, st.h, 0.85);
+        dummy.updateMatrix();
+        stemInst.setMatrixAt(idx, dummy.matrix);
+      });
+      stemInst.instanceMatrix.needsUpdate = true;
+      scene.add(stemInst);
+    }
+
+    // Phân bổ 76 bông sen & nụ sen theo 18 cụm tự nhiên (cao thấp khác nhau)
+    clusterCenters.forEach((c) => {
+      const countInCluster = 4 + Math.floor(rand() * 2); // 4–5 bông/cụm
+      for (let k = 0; k < countInCluster; k++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = 0.15 + rand() * 1.75;
+        const fx = c[0] + Math.cos(ang) * dist;
+        const fz = c[1] + Math.sin(ang) * dist;
+        if (isInsideDeck(fx, fz)) continue;
+        const rType = rand();
+        const mode = rType < 0.52 ? 'full' : (rType < 0.78 ? 'half' : 'bud');
+        const stemH = 0.16 + rand() * 0.44;
+        const baseY = -0.28 + stemH;
+        const flower = createLotusFlower(0.8 + rand() * 0.42, mode, stemH);
+        flower.position.set(fx, baseY, fz);
+        flower.rotation.y = rand() * Math.PI * 2;
+        flower.userData = { baseY, phase: rand() * Math.PI * 2 };
+        scene.add(flower);
+        floatingLotuses.push(flower);
+
+        if (k === 0 && waterRipples.length < 18) {
+          const ripple = new THREE.Mesh(
+            rippleGeo,
+            new THREE.MeshBasicMaterial({ color: 0xdff7f4, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+          );
+          ripple.rotation.x = -Math.PI / 2;
+          ripple.position.set(fx, -0.265, fz);
+          ripple.userData = { phase: rand() * Math.PI * 2 };
+          scene.add(ripple);
+          waterRipples.push(ripple);
+        }
+      }
+    });
+
+    // 18 cánh hoa sen hồng nhạt trôi & xoay cực chậm sát mặt nước quanh các cụm sen
+    const driftingPetals = [];
+    const driftingPetalMat = new THREE.MeshStandardMaterial({
+      color: 0xfbcfe8,
+      roughness: 0.42,
+      side: THREE.DoubleSide
+    });
+    for (let i = 0; i < 18; i++) {
+      const c = clusterCenters[i % clusterCenters.length];
+      let px = c[0], pz = c[1];
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = 0.7 + rand() * 2.1;
+        const cx = c[0] + Math.cos(ang) * dist;
+        const cz = c[1] + Math.sin(ang) * dist;
+        if (!isInsideDeck(cx, cz)) {
+          px = cx; pz = cz;
+          break;
+        }
+      }
+      if (isInsideDeck(px, pz)) continue;
+      const petal = new THREE.Mesh(curvedPetalGeo, driftingPetalMat);
+      const pScale = 0.34 + rand() * 0.16;
+      petal.scale.set(pScale, pScale * 1.15, pScale * 0.45);
+      petal.rotation.order = 'YXZ';
+      petal.rotation.x = Math.PI / 2 - 0.12;
+      const baseRotY = rand() * Math.PI * 2;
+      petal.rotation.y = baseRotY;
+      petal.position.set(px, -0.265, pz);
+      scene.add(petal);
+      driftingPetals.push({
+        mesh: petal,
+        baseX: px,
+        baseZ: pz,
+        baseRotY,
+        driftRadius: 0.18 + rand() * 0.24,
+        driftSpeed: 0.14 + rand() * 0.12,
+        spinSpeed: (rand() < 0.5 ? 1 : -1) * (0.08 + rand() * 0.1),
+        phase: rand() * Math.PI * 2
+      });
+    }
+
+    // 3 chú chuồn chuồn nhỏ bay lượn nhẹ phía trên các cụm sen tiền cảnh
+    const dragonflies = [];
+    const dragonflyWingGeo = new THREE.PlaneGeometry(0.22, 0.048);
+    const dragonflyWingMat = new THREE.MeshBasicMaterial({
+      color: 0xfffdf9,
+      transparent: true,
+      opacity: 0.52,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const dragonflyBodyGeo = new THREE.CylinderGeometry(0.011, 0.007, 0.24, 6);
+    dragonflyBodyGeo.rotateX(Math.PI / 2);
+    const dragonflyHeadGeo = new THREE.SphereGeometry(0.021, 6, 6);
+
+    function createDragonfly(bodyColor, cx, cy, cz, rx, rz, speed, phase) {
+      const group = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.35, metalness: 0.2 });
+      const body = new THREE.Mesh(dragonflyBodyGeo, bodyMat);
+      group.add(body);
+      const head = new THREE.Mesh(dragonflyHeadGeo, bodyMat);
+      head.position.set(0, 0.005, 0.125);
+      group.add(head);
+
+      const wings = [];
+      [
+        { side: -1, z: 0.045, len: 1.0, phaseOff: 0 },
+        { side: 1, z: 0.045, len: 1.0, phaseOff: 0 },
+        { side: -1, z: -0.005, len: 0.88, phaseOff: 0.45 },
+        { side: 1, z: -0.005, len: 0.88, phaseOff: 0.45 }
+      ].forEach((wCfg) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(wCfg.side * 0.012, 0.012, wCfg.z);
+        const wMesh = new THREE.Mesh(dragonflyWingGeo, dragonflyWingMat);
+        wMesh.rotation.x = -Math.PI / 2;
+        wMesh.scale.x = wCfg.len;
+        wMesh.position.x = wCfg.side * 0.11 * wCfg.len;
+        pivot.add(wMesh);
+        group.add(pivot);
+        wings.push({ pivot, side: wCfg.side, phaseOff: wCfg.phaseOff });
+      });
+
+      group.position.set(cx, cy, cz);
+      scene.add(group);
+      dragonflies.push({ group, wings, cx, cy, cz, rx, rz, speed, phase });
+    }
+    createDragonfly(0x0f766e, -7.8, 0.95, 6.2, 2.2, 1.4, 0.42, 0.2);
+    createDragonfly(0xc2410c, -2.0, 1.08, 6.6, 2.0, 1.3, 0.36, 2.4);
+    createDragonfly(0x0369a1, 3.0, 0.88, 8.6, 1.8, 1.5, 0.46, 4.5);
+
+    // Hạt ánh sáng (light particles) bay chậm tạo chiều sâu
+    const particleCount = 70;
+    const particlePositions = new Float32Array(particleCount * 3);
+    const particleMeta = [];
+    for (let i = 0; i < particleCount; i++) {
+      const px = -12 + rand() * 22;
+      const py = 0.4 + rand() * 7.2;
+      const pz = 0 + rand() * 14;
+      particlePositions[i * 3] = px;
+      particlePositions[i * 3 + 1] = py;
+      particlePositions[i * 3 + 2] = pz;
+      particleMeta.push({ baseY: py, speed: 0.4 + rand() * 0.6, phase: rand() * Math.PI * 2 });
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xfffbeb,
+      size: 0.14,
+      transparent: true,
+      opacity: 0.68
+    });
+    const lightParticles = new THREE.Points(particleGeo, particleMat);
+    scene.add(lightParticles);
+
+    // =========================================================================
+    // 5. GẮN 21 HOTSPOT & CHẤM SÁNG LÊN MẶT TRƯỚC 2 VÁCH TƯỜNG
+    // =========================================================================
+    const clickableMeshes = [];
+    const pulseDots = [];
+
+    const hotspotHitMat = new THREE.MeshBasicMaterial({
+      color: 0xef4444,
+      transparent: true,
+      opacity: 0.001,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const hotspotCoreGeo = new THREE.CircleGeometry(0.10, 24);
+    const hotspotRimGeo = new THREE.RingGeometry(0.10, 0.128, 28);
+    const hotspotHaloGeo = new THREE.RingGeometry(0.142, 0.192, 28);
+    const hotspotCoreMat = new THREE.MeshBasicMaterial({
+      color: 0xc2255c,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false
+    });
+    const hotspotRimMat = new THREE.MeshBasicMaterial({
+      color: 0xfffdf9,
+      transparent: true,
+      opacity: 0.96,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+
+    HOTSPOTS.forEach((item, idx) => {
+      const parentGroup = item.wall === 1 ? wall1Group : wall2Group;
+      const localX = (item.xPercent / 100 - 0.5) * WALL_WIDTH;
+      const localY = WALL_HEIGHT - (item.yPercent / 100) * WALL_HEIGHT;
+      const w = (item.wPercent / 100) * WALL_WIDTH;
+      const h = (item.hPercent / 100) * WALL_HEIGHT;
+      const hitMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), hotspotHitMat);
+      hitMesh.position.set(localX, localY, 0.05);
+      hitMesh.userData = { index: idx, wallGroup: parentGroup };
+      parentGroup.add(hitMesh);
+      clickableMeshes.push(hitMesh);
+
+      // Điểm sáng nổi bật: tâm đỏ son ấm + viền trắng kem mảnh + vòng hào quang vàng kem lan tỏa
+      const dotY = localY - h / 2 + 0.18;
+      const core = new THREE.Mesh(hotspotCoreGeo, hotspotCoreMat);
+      core.position.set(localX, dotY, 0.078);
+      parentGroup.add(core);
+
+      const rim = new THREE.Mesh(hotspotRimGeo, hotspotRimMat);
+      rim.position.set(localX, dotY, 0.075);
+      parentGroup.add(rim);
+
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xfde68a,
+        transparent: true,
+        opacity: 0.58,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const halo = new THREE.Mesh(hotspotHaloGeo, haloMat);
+      halo.position.set(localX, dotY, 0.07);
+      parentGroup.add(halo);
+
+      pulseDots.push({ core, rim, halo, phase: idx * 0.38 });
+    });
+
+    // =========================================================================
+    // 6. ĐIỀU KHIỂN CAMERA & POPUP 2D
+    // =========================================================================
+    let currentIndex = 0;
+    const targetCamPos = new THREE.Vector3(-3.8, 4.2, 19.5);
+    const targetLookAt = new THREE.Vector3(-0.5, 3.6, 2.5);
+    const currentLookAt = new THREE.Vector3(-0.5, 3.6, 2.5);
+
+    function setActiveNavButton(activeId) {
+      ['nav-overview', 'nav-wall-1', 'nav-wall-2'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (id === activeId) {
+          btn.classList.add('bg-red-800', 'text-white', 'hover:bg-red-900');
+          btn.classList.remove('text-stone-700', 'hover:bg-amber-50');
+        } else {
+          btn.classList.remove('bg-red-800', 'text-white', 'hover:bg-red-900');
+          btn.classList.add('text-stone-700', 'hover:bg-amber-50');
+        }
+      });
+    }
+
+    let pendingModalTimer = null;
+    const _upAxis = new THREE.Vector3(0, 1, 0);
+    const _camRight = new THREE.Vector3();
+    const _camDir = new THREE.Vector3();
+    const _tmpCenter = new THREE.Vector3();
+    const _tmpNormal = new THREE.Vector3();
+
+    function clearPendingModal() {
+      if (pendingModalTimer) {
+        clearTimeout(pendingModalTimer);
+        pendingModalTimer = null;
+      }
+    }
+
+    function setOverview() {
+      clearPendingModal();
+      const { w, h } = getViewportSize();
+      const isPortrait = w < h;
+      targetCamPos.set(isPortrait ? -4.5 : -3.8, isPortrait ? 4.5 : 4.2, isPortrait ? 21.5 : 19.5);
+      targetLookAt.set(-0.5, 3.6, 2.5);
+      setActiveNavButton('nav-overview');
+    }
+
+    function focusWall(wallNum) {
+      clearPendingModal();
+      const { w, h } = getViewportSize();
+      const isPortrait = w < h;
+      const group = wallNum === 1 ? wall1Group : wall2Group;
+      _tmpCenter.set(0, WALL_HEIGHT / 2, 0).applyMatrix4(group.matrixWorld);
+      _tmpNormal.set(0, 0, 1).applyQuaternion(group.quaternion);
+      targetLookAt.copy(_tmpCenter);
+      targetCamPos.copy(_tmpCenter).addScaledVector(_tmpNormal, isPortrait ? 18.5 : 13.8);
+      setActiveNavButton(wallNum === 1 ? 'nav-wall-1' : 'nav-wall-2');
+    }
+
+    function focusHotspot(index, openPopupAfter = false) {
+      clearPendingModal();
+      currentIndex = (index + HOTSPOTS.length) % HOTSPOTS.length;
+      const mesh = clickableMeshes[currentIndex];
+      const group = mesh.userData.wallGroup;
+      mesh.getWorldPosition(_tmpCenter);
+      _tmpNormal.set(0, 0, 1).applyQuaternion(group.quaternion);
+      targetLookAt.copy(_tmpCenter);
+      targetCamPos.copy(_tmpCenter).addScaledVector(_tmpNormal, 4.8);
+      document.getElementById('current-index-label').textContent = `${currentIndex + 1}/${HOTSPOTS.length}`;
+      if (openPopupAfter) {
+        pendingModalTimer = setTimeout(() => {
+          pendingModalTimer = null;
+          openModal(currentIndex);
+        }, 420);
+      }
+    }
+
+    let isDragging = false, hasDragged = false, prevX = 0, prevY = 0, downPos = { x: 0, y: 0 };
+    const activePointers = new Map();
+    let prevPinchDist = null;
+    let wasPinching = false;
+
+    function applyZoomDelta(delta) {
+      _camDir.subVectors(targetLookAt, targetCamPos);
+      const nextDist = Math.max(3.2, Math.min(20, _camDir.length() + delta));
+      targetCamPos.copy(targetLookAt).addScaledVector(_camDir.normalize(), -nextDist);
+    }
+
+    container.addEventListener('pointerdown', (e) => {
+      if (!modal.classList.contains('hidden') || !lightbox.classList.contains('hidden')) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 1) {
+        isDragging = true;
+        hasDragged = false;
+        wasPinching = false;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        downPos = { x: e.clientX, y: e.clientY };
+      } else if (activePointers.size >= 2) {
+        isDragging = false;
+        hasDragged = true;
+        wasPinching = true;
+        const pts = Array.from(activePointers.values());
+        prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activePointers.size >= 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (prevPinchDist !== null) {
+          applyZoomDelta((prevPinchDist - dist) * 0.045);
+        }
+        prevPinchDist = dist;
+        return;
+      }
+      if (!isDragging) return;
+      const dx = e.clientX - prevX, dy = e.clientY - prevY;
+      prevX = e.clientX; prevY = e.clientY;
+      if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) >= 8) {
+        hasDragged = true;
+      }
+      _camRight.subVectors(targetLookAt, targetCamPos).cross(_upAxis).normalize();
+      targetCamPos.addScaledVector(_camRight, -dx * 0.022);
+      targetLookAt.addScaledVector(_camRight, -dx * 0.022);
+      targetCamPos.x = Math.max(-12, Math.min(12, targetCamPos.x));
+      targetLookAt.x = Math.max(-10, Math.min(10, targetLookAt.x));
+      const nextY = Math.max(1.5, Math.min(6.8, targetCamPos.y + dy * 0.015));
+      targetCamPos.y = nextY; targetLookAt.y = nextY;
+    });
+    container.addEventListener('wheel', (e) => {
+      if (!modal.classList.contains('hidden') || !lightbox.classList.contains('hidden')) return;
+      e.preventDefault();
+      applyZoomDelta(e.deltaY * 0.012);
+    }, { passive: false });
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    function handlePointerEnd(e) {
+      const wasTracked = activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) {
+        prevPinchDist = null;
+      }
+      if (!wasTracked) return;
+      if (!isDragging) {
+        if (activePointers.size === 0) {
+          wasPinching = false;
+          hasDragged = false;
+        }
+        return;
+      }
+      isDragging = false;
+      const isTap = !wasPinching && !hasDragged && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 8;
+      if (activePointers.size === 0) {
+        wasPinching = false;
+        hasDragged = false;
+      }
+      if (isTap && modal.classList.contains('hidden') && lightbox.classList.contains('hidden')) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const hits = raycaster.intersectObjects(clickableMeshes);
+          if (hits.length > 0) focusHotspot(hits[0].object.userData.index, true);
+        }
+      }
+    }
+    window.addEventListener('pointerup', handlePointerEnd);
+    window.addEventListener('pointercancel', handlePointerEnd);
+
+    const modal = document.getElementById('modal-overlay');
+    const modalCard = document.getElementById('modal-card');
+    let modalCloseTimer = null;
+
+    function setModalImageWithFallback(imgEl, item) {
+      const primarySrc = item.popupImage || cropHotspotPreview(item);
+      const candidates = WALL_IMAGE_CANDIDATES[item.wall] || [];
+      let fallbackIdx = 0;
+      imgEl.onerror = () => {
+        if (fallbackIdx < candidates.length) {
+          const nextUrl = candidates[fallbackIdx++];
+          if (nextUrl && imgEl.src !== nextUrl) {
+            imgEl.src = nextUrl;
+            return;
+          }
+        }
+        imgEl.onerror = null;
+      };
+      imgEl.src = primarySrc;
+      imgEl.alt = item.title;
+    }
+
+    function openModal(index) {
+      clearPendingModal();
+      currentIndex = (index + HOTSPOTS.length) % HOTSPOTS.length;
+      const item = HOTSPOTS[currentIndex];
+      document.getElementById('modal-badge').textContent = item.year;
+      document.getElementById('modal-counter').textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${HOTSPOTS.length}`;
+      document.getElementById('modal-title').textContent = item.title;
+      setModalImageWithFallback(document.getElementById('modal-img'), item);
+
+      // Tự động tách đoạn bắt đầu bằng "Ảnh:" làm chú thích dưới bức hình
+      const paragraphs = item.content.split('\n\n').map((p) => p.trim()).filter(Boolean);
+      const bodyParagraphs = [];
+      const captionParagraphs = [];
+      paragraphs.forEach((p) => {
+        if (/^Ảnh\s*:/i.test(p)) captionParagraphs.push(p);
+        else bodyParagraphs.push(p);
+      });
+
+      const contentEl = document.getElementById('modal-content');
+      contentEl.innerHTML = '';
+      bodyParagraphs.forEach((text) => {
+        const pEl = document.createElement('p');
+        pEl.textContent = text;
+        contentEl.appendChild(pEl);
+      });
+      contentEl.scrollTop = 0;
+
+      const captionEl = document.getElementById('modal-caption');
+      if (captionParagraphs.length > 0) {
+        captionEl.textContent = captionParagraphs.join(' ');
+        captionEl.classList.remove('hidden');
+      } else {
+        captionEl.textContent = '';
+        captionEl.classList.add('hidden');
+      }
+
+      document.getElementById('current-index-label').textContent = `${currentIndex + 1}/${HOTSPOTS.length}`;
+      if (modalCloseTimer) {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+      }
+      const revealModal = () => {
+        modal.classList.remove('opacity-0');
+        modal.classList.add('opacity-100');
+        modalCard.classList.remove('scale-95', 'opacity-0');
+        modalCard.classList.add('scale-100', 'opacity-100');
+      };
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => requestAnimationFrame(revealModal));
+      } else {
+        revealModal();
+      }
+    }
+    function closeModal() {
+      clearPendingModal();
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0');
+      modalCard.classList.remove('scale-100', 'opacity-100');
+      modalCard.classList.add('scale-95', 'opacity-0');
+      if (modalCloseTimer) clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modalCloseTimer = null;
+      }, 240);
+    }
+    const lightbox = document.getElementById('lightbox-overlay');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    let lightboxCloseTimer = null;
+
+    function openLightbox() {
+      const src = document.getElementById('modal-img').src;
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = document.getElementById('modal-img').alt || '';
+      const capText = document.getElementById('modal-caption').textContent.trim();
+      if (capText) {
+        lightboxCaption.textContent = capText;
+        lightboxCaption.classList.remove('hidden');
+      } else {
+        lightboxCaption.textContent = '';
+        lightboxCaption.classList.add('hidden');
+      }
+      if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+      }
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        lightbox.classList.remove('opacity-0');
+        lightbox.classList.add('opacity-100');
+      }));
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('opacity-100');
+      lightbox.classList.add('opacity-0');
+      if (lightboxCloseTimer) clearTimeout(lightboxCloseTimer);
+      lightboxCloseTimer = setTimeout(() => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxCloseTimer = null;
+      }, 200);
+    }
+
+    document.getElementById('modal-img').onclick = openLightbox;
+    document.getElementById('lightbox-close').onclick = closeLightbox;
+    lightboxImg.onclick = closeLightbox;
+    lightbox.onclick = (e) => { if (e.target === lightbox) closeLightbox(); };
+
+    document.getElementById('modal-close').onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+    document.getElementById('modal-prev').onclick = () => { focusHotspot(currentIndex - 1); openModal(currentIndex); };
+    document.getElementById('modal-next').onclick = () => { focusHotspot(currentIndex + 1); openModal(currentIndex); };
+    document.getElementById('btn-prev').onclick = () => focusHotspot(currentIndex - 1);
+    document.getElementById('btn-next').onclick = () => focusHotspot(currentIndex + 1);
+    document.getElementById('btn-open-current').onclick = () => openModal(currentIndex);
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft') { focusHotspot(currentIndex - 1); openModal(currentIndex); }
+      else if (e.key === 'ArrowRight') { focusHotspot(currentIndex + 1); openModal(currentIndex); }
+    });
+
+    scene.updateMatrixWorld(true);
+    setOverview();
+    camera.position.copy(targetCamPos);
+
+    let elapsedTime = 0;
+    let lastFrameTime = performance.now();
+    let rafId = null;
+
+    function animate(now) {
+      rafId = requestAnimationFrame(animate);
+      if (document.hidden) return;
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+      elapsedTime += dt;
+      const t = elapsedTime;
+      for (let i = 0; i < floatingLotuses.length; i++) {
+        const f = floatingLotuses[i];
+        f.position.y = f.userData.baseY + Math.sin(t * 1.4 + f.userData.phase) * 0.03;
+        f.rotation.z = Math.sin(t * 1.1 + f.userData.phase) * 0.025;
+      }
+      for (let i = 0; i < waterRipples.length; i++) {
+        const r = waterRipples[i];
+        const cycle = (t * 0.32 + r.userData.phase) % 1;
+        const s = 0.8 + cycle * 1.1;
+        r.scale.set(s, s, 1);
+        r.material.opacity = (1 - cycle) * 0.28;
+      }
+      for (let i = 0; i < driftingPetals.length; i++) {
+        const p = driftingPetals[i];
+        const ang = t * p.driftSpeed + p.phase;
+        p.mesh.position.x = p.baseX + Math.cos(ang) * p.driftRadius;
+        p.mesh.position.z = p.baseZ + Math.sin(ang * 0.8) * p.driftRadius;
+        p.mesh.rotation.y = p.baseRotY + t * p.spinSpeed;
+      }
+      for (let i = 0; i < dragonflies.length; i++) {
+        const d = dragonflies[i];
+        const u = t * d.speed + d.phase;
+        const x = d.cx + Math.sin(u) * d.rx;
+        const z = d.cz + Math.sin(u * 2) * d.rz * 0.55;
+        const y = d.cy + Math.sin(u * 1.7 + d.phase) * 0.16;
+        const vx = Math.cos(u) * d.rx * d.speed;
+        const vz = Math.cos(u * 2) * d.rz * 1.1 * d.speed;
+        d.group.position.set(x, y, z);
+        d.group.rotation.y = Math.atan2(vx, vz);
+        d.group.rotation.z = -Math.sin(u) * 0.14;
+        for (let w = 0; w < d.wings.length; w++) {
+          const wing = d.wings[w];
+          wing.pivot.rotation.z = wing.side * Math.sin(t * 42 + d.phase + wing.phaseOff) * 0.52;
+        }
+      }
+      const pAttr = particleGeo.attributes.position;
+      for (let i = 0; i < particleCount; i++) {
+        const m = particleMeta[i];
+        pAttr.array[i * 3 + 1] = m.baseY + Math.sin(t * m.speed + m.phase) * 0.35;
+      }
+      pAttr.needsUpdate = true;
+
+      for (let i = 0; i < pulseDots.length; i++) {
+        const d = pulseDots[i];
+        const wave = Math.sin(t * 2.2 + d.phase);
+        const breath = (wave + 1) * 0.5;
+        const coreScale = 0.94 + wave * 0.08;
+        const haloScale = 0.92 + breath * 0.44;
+        d.core.scale.set(coreScale, coreScale, 1);
+        d.rim.scale.set(coreScale, coreScale, 1);
+        d.halo.scale.set(haloScale, haloScale, 1);
+        d.halo.material.opacity = 0.58 - breath * 0.34;
+      }
+      const lerpAlpha = 1 - Math.pow(0.92, dt * 60);
+      camera.position.lerp(targetCamPos, lerpAlpha);
+      currentLookAt.lerp(targetLookAt, lerpAlpha);
+      camera.lookAt(currentLookAt);
+      renderer.render(scene, camera);
+    }
+
+    function startRenderLoop() {
+      if (rafId !== null) return;
+      lastFrameTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    }
+
+    function stopRenderLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopRenderLoop();
+      } else {
+        startRenderLoop();
+      }
+    });
+
+    function syncViewportSize() {
+      const { w, h } = getViewportSize();
+      if (w <= 0 || h <= 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncViewportSize);
+      ro.observe(container);
+    }
+    window.addEventListener('resize', syncViewportSize);
+    window.addEventListener('orientationchange', syncViewportSize);
+
+    startRenderLoop();
+  </script>
+</body>
+</html>
