@@ -402,7 +402,7 @@
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(11, 10);
+      tex.repeat.set(24, 21);
       return tex;
     }
     function createLotusLeafTexture(isYoung = false, hasDew = false) {
@@ -536,7 +536,7 @@
     const initSize = getViewportSize();
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xfbf6ec);
-    scene.fog = new THREE.Fog(0xfbf6ec, 14, 34);
+    scene.fog = new THREE.Fog(0xfbf6ec, 28, 62);
     const camera = new THREE.PerspectiveCamera(45, initSize.w / initSize.h, 0.1, 100);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -557,9 +557,9 @@
     scene.add(dirLight);
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));
 
-    // Mặt nước ao sen thu gọn ôm quanh 2 vách, mịn và có độ bóng phản chiếu nhẹ
+    // Mặt nước ao sen mở rộng để hòa vào sương mù, không lộ mép cắt
     const pondWater = new THREE.Mesh(
-      new THREE.PlaneGeometry(42, 36),
+      new THREE.PlaneGeometry(90, 80),
       new THREE.MeshStandardMaterial({
         map: createPondWaterTexture(),
         roughness: 0.14,
@@ -567,7 +567,7 @@
       })
     );
     pondWater.rotation.x = -Math.PI / 2;
-    pondWater.position.set(-1.5, -0.28, 7.5);
+    pondWater.position.set(-1.5, -0.28, 10);
     scene.add(pondWater);
 
     const stoneDeckMat = new THREE.MeshStandardMaterial({ map: createStoneDeckTexture(), roughness: 0.72 });
@@ -615,7 +615,7 @@
     }
 
     function buildWallPanel(wallNum, group) {
-      const mat = new THREE.MeshBasicMaterial({ map: createFallbackWallTexture(wallNum) });
+      const mat = new THREE.MeshBasicMaterial({ map: createFallbackWallTexture(wallNum), fog: false });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(WALL_WIDTH, WALL_HEIGHT), mat);
       mesh.position.y = WALL_HEIGHT / 2;
       group.add(mesh);
@@ -1099,7 +1099,7 @@
     // 6. ĐIỀU KHIỂN CAMERA & POPUP 2D
     // =========================================================================
     let currentIndex = 0;
-    const targetCamPos = new THREE.Vector3(-3.8, 4.2, 19.5);
+    const targetCamPos = new THREE.Vector3(-3.8, 4.0, 15.5);
     const targetLookAt = new THREE.Vector3(-0.5, 3.6, 2.5);
     const currentLookAt = new THREE.Vector3(-0.5, 3.6, 2.5);
 
@@ -1135,7 +1135,7 @@
       clearPendingModal();
       const { w, h } = getViewportSize();
       const isPortrait = w < h;
-      targetCamPos.set(isPortrait ? -4.5 : -3.8, isPortrait ? 4.5 : 4.2, isPortrait ? 21.5 : 19.5);
+      targetCamPos.set(isPortrait ? -4.2 : -3.8, isPortrait ? 4.3 : 4.0, isPortrait ? 18.5 : 15.5);
       targetLookAt.set(-0.5, 3.6, 2.5);
       setActiveNavButton('nav-overview');
     }
@@ -1177,7 +1177,7 @@
 
     function applyZoomDelta(delta) {
       _camDir.subVectors(targetLookAt, targetCamPos);
-      const nextDist = Math.max(3.2, Math.min(20, _camDir.length() + delta));
+      const nextDist = Math.max(3.2, Math.min(15.5, _camDir.length() + delta));
       targetCamPos.copy(targetLookAt).addScaledVector(_camDir.normalize(), -nextDist);
     }
 
@@ -1221,8 +1221,8 @@
       _camRight.subVectors(targetLookAt, targetCamPos).cross(_upAxis).normalize();
       targetCamPos.addScaledVector(_camRight, -dx * 0.022);
       targetLookAt.addScaledVector(_camRight, -dx * 0.022);
-      targetCamPos.x = Math.max(-12, Math.min(12, targetCamPos.x));
-      targetLookAt.x = Math.max(-10, Math.min(10, targetLookAt.x));
+      targetCamPos.x = Math.max(-10, Math.min(10, targetCamPos.x));
+      targetLookAt.x = Math.max(-8, Math.min(8, targetLookAt.x));
       const nextY = Math.max(1.5, Math.min(6.8, targetCamPos.y + dy * 0.015));
       targetCamPos.y = nextY; targetLookAt.y = nextY;
     });
