@@ -52,13 +52,20 @@
     }
     #canvas-container:active { cursor: grabbing; }
     #canvas-container canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-    .safari-blur-modal {
-      -webkit-backdrop-filter: blur(3px);
-      backdrop-filter: blur(3px);
-    }
+    .safari-blur-modal,
     .safari-blur-lightbox {
-      -webkit-backdrop-filter: blur(4px);
-      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    @media (min-width: 768px) {
+      .safari-blur-modal {
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+      }
+      .safari-blur-lightbox {
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+      }
     }
     .modal-img-safe {
       -webkit-user-drag: none;
@@ -123,7 +130,7 @@
     </div>
   </footer>
   <!-- Popup 2D đọc tư liệu -->
-  <div id="modal-overlay" class="light-lock safari-blur-modal fixed inset-0 z-40 hidden items-center justify-center bg-stone-950/60 p-3 sm:p-5 opacity-0 transition-opacity duration-300">
+  <div id="modal-overlay" class="light-lock safari-blur-modal fixed inset-0 z-40 hidden items-center justify-center bg-stone-950/65 p-3 sm:p-5 opacity-0 transition-opacity duration-300">
     <div id="modal-card" class="light-lock modal-card-h bg-[#fffdf9] text-stone-900 w-full max-w-5xl rounded-2xl shadow-[0_24px_70px_-15px_rgba(41,30,18,0.45)] border border-amber-300/70 overflow-hidden flex flex-col md:flex-row scale-95 opacity-0 transition-all duration-300 ease-out">
       <div class="md:w-[58%] min-w-0 bg-[#f5f0e6] flex flex-col justify-center p-3 sm:p-4 border-b md:border-b-0 md:border-r border-amber-200/60">
         <div class="flex-1 min-w-0 flex items-center justify-center min-h-[180px] sm:min-h-[200px]">
@@ -166,6 +173,7 @@
     // 1. CẤU HÌNH ẢNH 2 VÁCH & 21 ĐIỂM BẤM HOTSPOT
     // =========================================================================
     const isFileProtocol = window.location.protocol === 'file:';
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
     const WALL_IMAGES = {
       1: "/assets/aistudio/vach_1_f4308eab.webp",
       2: "/assets/aistudio/vach_2_c7c72ea9.webp"
@@ -343,21 +351,17 @@
     // 2. HÀM TẠO TEXTURE SÂN ĐÁ, AO SEN, LÁ SEN & FALLBACK TƯỜNG
     // =========================================================================
     const loadedWallImages = { 1: null, 2: null };
-    function createFallbackWallTexture(wallNum) {
+    function createFallbackWallTexture() {
       const c = document.createElement('canvas');
-      c.width = 1024; c.height = 512;
+      c.width = 512; c.height = 256;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ece6da';
-      ctx.fillRect(0, 0, 1024, 512);
-      ctx.strokeStyle = '#8b1a1a';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(12, 12, 1000, 488);
-      ctx.fillStyle = '#57534e';
-      ctx.font = 'bold 34px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = '#f5f0e6';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#78716c';
+      ctx.font = '600 32px "Be Vietnam Pro", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`Đang tải ảnh Vách ${wallNum}...`, 512, 240);
-      ctx.font = '22px "Be Vietnam Pro", sans-serif';
-      ctx.fillText('Vui lòng kiểm tra tệp ảnh trong thư mục public/assets/aistudio/', 512, 290);
+      ctx.textBaseline = 'middle';
+      ctx.fillText('[CHỜ...]', 256, 128);
       return new THREE.CanvasTexture(c);
     }
     function createStoneDeckTexture() {
@@ -407,10 +411,10 @@
     }
     function createLotusLeafTexture(isYoung = false, hasDew = false) {
       const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
+      c.width = 128; c.height = 128;
       const ctx = c.getContext('2d');
-      const cx = 128, cy = 128;
-      const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 122);
+      const cx = 64, cy = 64;
+      const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 61);
       if (isYoung) {
         grad.addColorStop(0, '#84cc76');
         grad.addColorStop(0.55, '#52a35c');
@@ -426,27 +430,27 @@
       // Mép lá lượn sóng tự nhiên + khía chữ V đặc trưng của lá sen
       const startA = 0.24, endA = Math.PI * 2 - 0.16;
       for (let a = startA; a <= endA; a += 0.08) {
-        const r = 114 + Math.sin(a * 9) * 4.5 + Math.cos(a * 5) * 2.5;
+        const r = 57 + Math.sin(a * 9) * 2.25 + Math.cos(a * 5) * 1.25;
         ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
       }
       ctx.closePath();
       ctx.fill();
       // Viền mép lá sáng nhẹ
       ctx.strokeStyle = isYoung ? 'rgba(210, 245, 190, 0.35)' : 'rgba(155, 215, 165, 0.25)';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.2;
       ctx.stroke();
       // Gân lá tỏa từ tâm với nhánh phụ
       ctx.strokeStyle = isYoung ? 'rgba(220, 250, 200, 0.45)' : 'rgba(180, 230, 175, 0.38)';
       for (let a = startA + 0.22; a < endA - 0.18; a += 0.36) {
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        const rEnd = 108 + Math.sin(a * 9) * 3;
+        const rEnd = 54 + Math.sin(a * 9) * 1.5;
         const mx = cx + Math.cos(a) * rEnd * 0.6;
         const my = cy + Math.sin(a) * rEnd * 0.6;
         ctx.lineTo(cx + Math.cos(a) * rEnd, cy + Math.sin(a) * rEnd);
         ctx.stroke();
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 0.7;
         ctx.beginPath();
         ctx.moveTo(mx, my);
         ctx.lineTo(cx + Math.cos(a + 0.14) * rEnd * 0.88, cy + Math.sin(a + 0.14) * rEnd * 0.88);
@@ -456,9 +460,9 @@
       }
       // Giọt nước lấp lánh trên mặt lá
       if (hasDew) {
-        const drops = [[92, 98, 6], [156, 148, 5], [112, 168, 4]];
+        const drops = [[46, 49, 3], [78, 74, 2.5], [56, 84, 2]];
         drops.forEach(([dx, dy, dr]) => {
-          const dGrad = ctx.createRadialGradient(dx - 1.5, dy - 1.5, 1, dx, dy, dr);
+          const dGrad = ctx.createRadialGradient(dx - 0.8, dy - 0.8, 0.5, dx, dy, dr);
           dGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
           dGrad.addColorStop(0.55, 'rgba(205, 245, 255, 0.7)');
           dGrad.addColorStop(1, 'rgba(40, 100, 90, 0.25)');
@@ -473,9 +477,9 @@
 
     function createLotusPetalTexture(isDeep = false) {
       const c = document.createElement('canvas');
-      c.width = 128; c.height = 256;
+      c.width = 64; c.height = 128;
       const ctx = c.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 256, 0, 0);
+      const grad = ctx.createLinearGradient(0, 128, 0, 0);
       if (isDeep) {
         grad.addColorStop(0, '#fff5f8');
         grad.addColorStop(0.35, '#f9a8d4');
@@ -488,14 +492,14 @@
         grad.addColorStop(1, '#db2777');
       }
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 128, 256);
+      ctx.fillRect(0, 0, 64, 128);
       // Vân cánh sen mảnh chạy dọc cánh hoa
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 0.8;
       for (let i = -4; i <= 4; i++) {
         ctx.beginPath();
-        ctx.moveTo(64 + i * 5, 256);
-        ctx.quadraticCurveTo(64 + i * 13, 128, 64 + i * 4, 0);
+        ctx.moveTo(32 + i * 2.5, 128);
+        ctx.quadraticCurveTo(32 + i * 6.5, 64, 32 + i * 2, 0);
         ctx.stroke();
       }
       return new THREE.CanvasTexture(c);
@@ -539,7 +543,8 @@
     scene.fog = new THREE.Fog(0xfbf6ec, 28, 62);
     const camera = new THREE.PerspectiveCamera(45, initSize.w / initSize.h, 0.1, 100);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const maxPixelRatio = isMobile ? 1.5 : 2;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
     renderer.setSize(initSize.w, initSize.h, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
@@ -614,8 +619,12 @@
       );
     }
 
+    const sharedFallbackWallTex = createFallbackWallTexture();
+    const sharedPebbleGeo = new THREE.DodecahedronGeometry(0.24, 1);
+    const pebbleDummy = new THREE.Object3D();
+
     function buildWallPanel(wallNum, group) {
-      const mat = new THREE.MeshBasicMaterial({ map: createFallbackWallTexture(wallNum), fog: false });
+      const mat = new THREE.MeshBasicMaterial({ map: sharedFallbackWallTex, fog: false });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(WALL_WIDTH, WALL_HEIGHT), mat);
       mesh.position.y = WALL_HEIGHT / 2;
       group.add(mesh);
@@ -625,14 +634,23 @@
       const deck = new THREE.Mesh(new THREE.BoxGeometry(WALL_WIDTH + 0.6, 0.32, 3.2), stoneDeckMat);
       deck.position.set(0, -0.16, 1.45);
       group.add(deck);
-      // Đá cuội bo tròn dọc mép bệ đá tiếp giáp mặt nước
+      // Đá cuội bo tròn dọc mép bệ đá (InstancedMesh: chỉ 1 draw call mỗi vách)
+      const pebbleCoords = [];
       for (let px = -WALL_WIDTH / 2; px <= WALL_WIDTH / 2; px += 0.95) {
-        const pebble = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22 + ((Math.abs(px * 7) % 3) * 0.04), 1), pebbleMat);
-        pebble.scale.set(1.3, 0.55, 0.9);
-        pebble.position.set(px + (Math.sin(px * 3) * 0.12), -0.22, 3.08 + Math.cos(px * 2) * 0.08);
-        pebble.rotation.y = px;
-        group.add(pebble);
+        pebbleCoords.push(px);
       }
+      const pebbleInst = new THREE.InstancedMesh(sharedPebbleGeo, pebbleMat, pebbleCoords.length);
+      pebbleCoords.forEach((px, idx) => {
+        const s = (0.22 + ((Math.abs(px * 7) % 3) * 0.04)) / 0.24;
+        pebbleDummy.position.set(px + (Math.sin(px * 3) * 0.12), -0.22, 3.08 + Math.cos(px * 2) * 0.08);
+        pebbleDummy.rotation.set(0, px, 0);
+        pebbleDummy.scale.set(1.3 * s, 0.55 * s, 0.9 * s);
+        pebbleDummy.updateMatrix();
+        pebbleInst.setMatrixAt(idx, pebbleDummy.matrix);
+      });
+      pebbleInst.instanceMatrix.needsUpdate = true;
+      pebbleInst.frustumCulled = false;
+      group.add(pebbleInst);
     }
 
     // Vách 1 (Trái - Chính)
@@ -689,9 +707,58 @@
     const floatingLotuses = [];
     const waterRipples = [];
 
-    // Tạo hình học cánh hoa sen thon nhọn, khum lòng máng tự nhiên
+    // Hợp nhất nhiều BufferGeometry (cánh hoa của từng kiểu sen) thành 1 geometry để InstancedMesh vẽ chỉ 1 draw call
+    function mergeBufferGeometries(geos) {
+      let totalVerts = 0;
+      let totalIndices = 0;
+      for (let i = 0; i < geos.length; i++) {
+        const g = geos[i];
+        const pos = g.attributes.position;
+        totalVerts += pos.count;
+        totalIndices += g.index ? g.index.count : pos.count;
+      }
+      const positions = new Float32Array(totalVerts * 3);
+      const normals = new Float32Array(totalVerts * 3);
+      const uvs = new Float32Array(totalVerts * 2);
+      const IndexArray = totalVerts > 65535 ? Uint32Array : Uint16Array;
+      const indices = new IndexArray(totalIndices);
+
+      let vOff = 0;
+      let iOff = 0;
+      for (let i = 0; i < geos.length; i++) {
+        const g = geos[i];
+        const pos = g.attributes.position;
+        const norm = g.attributes.normal;
+        const uv = g.attributes.uv;
+        positions.set(pos.array, vOff * 3);
+        if (norm) normals.set(norm.array, vOff * 3);
+        if (uv) uvs.set(uv.array, vOff * 2);
+        if (g.index) {
+          const idxArr = g.index.array;
+          for (let j = 0; j < idxArr.length; j++) {
+            indices[iOff + j] = idxArr[j] + vOff;
+          }
+          iOff += idxArr.length;
+        } else {
+          for (let j = 0; j < pos.count; j++) {
+            indices[iOff + j] = vOff + j;
+          }
+          iOff += pos.count;
+        }
+        vOff += pos.count;
+        g.dispose();
+      }
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      merged.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+      merged.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      merged.setIndex(new THREE.BufferAttribute(indices, 1));
+      return merged;
+    }
+
+    // Tạo hình học cánh hoa sen thon nhọn, khum lòng máng tự nhiên (giảm còn 4x5 segment nhẹ GPU)
     function createCurvedPetalGeo() {
-      const segU = 6, segV = 7;
+      const segU = 4, segV = 5;
       const geo = new THREE.PlaneGeometry(1, 1, segU, segV);
       const pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
@@ -700,7 +767,6 @@
         const widthProfile = Math.sin(Math.PI * Math.pow(v, 0.72)) * 0.21;
         const x = u * widthProfile;
         const y = v * 0.56;
-        // Khum lòng máng theo chiều ngang + cong mềm theo chiều dài
         const cup = (1 - u * u) * 0.075 * Math.sin(Math.PI * v);
         const arch = Math.sin(Math.PI * v) * 0.065;
         const z = cup + arch;
@@ -713,7 +779,7 @@
 
     // Tạo hình học lá sen hơi lượn sóng nhẹ ở mép
     function createWavyLeafGeo() {
-      const geo = new THREE.PlaneGeometry(1, 1, 6, 6);
+      const geo = new THREE.PlaneGeometry(1, 1, 5, 5);
       geo.rotateX(-Math.PI / 2);
       const pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
@@ -734,71 +800,69 @@
         new THREE.Vector3(0.04, 0.5, 0.02),
         new THREE.Vector3(0, 1, 0)
       );
-      return new THREE.TubeGeometry(curve, 6, 0.022, 5, false);
+      return new THREE.TubeGeometry(curve, 5, 0.022, 5, false);
     }
     const curvedStemGeo = createCurvedStemGeo();
-    const podGeo = new THREE.CylinderGeometry(0.105, 0.055, 0.085, 9);
-    const stamenDotGeo = new THREE.SphereGeometry(0.018, 5, 5);
+    const podGeo = new THREE.CylinderGeometry(0.105, 0.055, 0.085, 8);
+    podGeo.translate(0, 0.12, 0);
+    // Thay 10 hạt nhụy cầu bằng 1 vòng TorusGeometry vàng nhỏ nhẹ hơn gấp nhiều lần
+    const stamenRingGeo = new THREE.TorusGeometry(0.112, 0.018, 6, 14);
+    stamenRingGeo.rotateX(Math.PI / 2);
+    stamenRingGeo.translate(0, 0.155, 0);
 
-    function createLotusFlower(scale = 1, mode = 'full', stemHeight = 0.25) {
-      const group = new THREE.Group();
-      // Cuống sen nối từ mặt nước lên đài hoa
-      const stem = new THREE.Mesh(curvedStemGeo, stemMat);
-      stem.scale.set(1, Math.max(0.12, stemHeight), 1);
-      stem.position.y = -stemHeight;
-      group.add(stem);
+    // Gộp hình học cánh hoa theo 3 trạng thái: nở rộ (full), hé nở (half), nụ (bud)
+    function buildLotusModeGeos(mode) {
+      const lightList = [];
+      const deepList = [];
+      const petalTmp = new THREE.Object3D();
+      petalTmp.rotation.order = 'YXZ';
 
-      const head = new THREE.Group();
       if (mode === 'bud') {
         for (let i = 0; i < 6; i++) {
           const a = (i / 6) * Math.PI * 2;
-          const p = new THREE.Mesh(curvedPetalGeo, petalDeepMat);
-          p.scale.set(0.78, 0.85, 0.8);
-          p.rotation.order = 'YXZ';
-          p.rotation.y = a;
-          p.rotation.x = 0.14 + (i % 2) * 0.05;
-          head.add(p);
+          petalTmp.position.set(0, 0, 0);
+          petalTmp.rotation.set(0.14 + (i % 2) * 0.05, a, 0);
+          petalTmp.scale.set(0.78, 0.85, 0.8);
+          petalTmp.updateMatrix();
+          const g = curvedPetalGeo.clone();
+          g.applyMatrix4(petalTmp.matrix);
+          deepList.push(g);
         }
       } else {
         const layers = mode === 'half'
           ? [
-              { count: 7, tilt: 0.62, s: 0.94, mat: petalMat, off: 0 },
-              { count: 6, tilt: 0.36, s: 0.84, mat: petalDeepMat, off: 0.26 },
-              { count: 5, tilt: 0.18, s: 0.72, mat: petalMat, off: 0.5 }
+              { count: 7, tilt: 0.62, s: 0.94, deep: false, off: 0 },
+              { count: 6, tilt: 0.36, s: 0.84, deep: true, off: 0.26 },
+              { count: 5, tilt: 0.18, s: 0.72, deep: false, off: 0.5 }
             ]
           : [
-              { count: 8, tilt: 1.06, s: 1.05, mat: petalMat, off: 0 },
-              { count: 8, tilt: 0.76, s: 0.96, mat: petalDeepMat, off: 0.39 },
-              { count: 6, tilt: 0.48, s: 0.84, mat: petalMat, off: 0.2 },
-              { count: 5, tilt: 0.24, s: 0.7, mat: petalDeepMat, off: 0.55 }
+              { count: 8, tilt: 1.06, s: 1.05, deep: false, off: 0 },
+              { count: 8, tilt: 0.76, s: 0.96, deep: true, off: 0.39 },
+              { count: 6, tilt: 0.48, s: 0.84, deep: false, off: 0.2 },
+              { count: 5, tilt: 0.24, s: 0.7, deep: true, off: 0.55 }
             ];
         layers.forEach((l) => {
           for (let i = 0; i < l.count; i++) {
             const a = (i / l.count) * Math.PI * 2 + l.off;
-            const p = new THREE.Mesh(curvedPetalGeo, l.mat);
-            p.scale.set(l.s, l.s, l.s);
-            p.rotation.order = 'YXZ';
-            p.rotation.y = a;
-            p.rotation.x = l.tilt;
-            p.position.set(Math.sin(a) * 0.04, 0.01, Math.cos(a) * 0.04);
-            head.add(p);
+            petalTmp.position.set(Math.sin(a) * 0.04, 0.01, Math.cos(a) * 0.04);
+            petalTmp.rotation.set(l.tilt, a, 0);
+            petalTmp.scale.set(l.s, l.s, l.s);
+            petalTmp.updateMatrix();
+            const g = curvedPetalGeo.clone();
+            g.applyMatrix4(petalTmp.matrix);
+            (l.deep ? deepList : lightList).push(g);
           }
         });
-        // Gương sen xanh vàng + vòng nhụy vàng nhỏ li ti
-        const pod = new THREE.Mesh(podGeo, podMat);
-        pod.position.y = 0.12;
-        head.add(pod);
-        for (let i = 0; i < 10; i++) {
-          const a = (i / 10) * Math.PI * 2;
-          const st = new THREE.Mesh(stamenDotGeo, stamenMat);
-          st.position.set(Math.cos(a) * 0.115, 0.155, Math.sin(a) * 0.115);
-          head.add(st);
-        }
       }
-      head.scale.setScalar(scale);
-      group.add(head);
-      return group;
+      return {
+        lightGeo: lightList.length ? mergeBufferGeometries(lightList) : null,
+        deepGeo: deepList.length ? mergeBufferGeometries(deepList) : null
+      };
     }
+
+    const lotusFullGeos = buildLotusModeGeos('full');
+    const lotusHalfGeos = buildLotusModeGeos('half');
+    const lotusBudGeos = buildLotusModeGeos('bud');
 
     function isInsideDeck(x, z) {
       if (x > HINGE_X - WALL_WIDTH - 0.65 && x < HINGE_X + 0.65 && z > -0.6 && z < 3.45) return true;
@@ -809,7 +873,7 @@
       return false;
     }
 
-    const rippleGeo = new THREE.RingGeometry(0.55, 0.62, 24);
+    const rippleGeo = new THREE.RingGeometry(0.55, 0.62, 20);
     let seed = 42;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
@@ -824,10 +888,12 @@
     const leafTransforms = [[], [], []]; // mature, young, dew
     const elevatedStems = [];
 
-    // Phân bổ 145 lá sen theo cụm & xen kẽ mặt hồ
-    for (let i = 0; i < 145; i++) {
+    // Mật độ thông minh: Mobile giữ 95 lá tập trung dày ở cụm tiền cảnh; Desktop 145 lá
+    const totalLeaves = isMobile ? 95 : 145;
+    const clusterLeafCount = isMobile ? 80 : 110;
+    for (let i = 0; i < totalLeaves; i++) {
       let x, z;
-      if (i < 110) {
+      if (i < clusterLeafCount) {
         const c = clusterCenters[i % clusterCenters.length];
         const ang = rand() * Math.PI * 2;
         const dist = 0.3 + rand() * 2.3;
@@ -864,6 +930,7 @@
         inst.setMatrixAt(idx, dummy.matrix);
       });
       inst.instanceMatrix.needsUpdate = true;
+      inst.frustumCulled = false;
       scene.add(inst);
     });
 
@@ -877,12 +944,19 @@
         stemInst.setMatrixAt(idx, dummy.matrix);
       });
       stemInst.instanceMatrix.needsUpdate = true;
+      stemInst.frustumCulled = false;
       scene.add(stemInst);
     }
 
-    // Phân bổ 76 bông sen & nụ sen theo 18 cụm tự nhiên (cao thấp khác nhau)
-    clusterCenters.forEach((c) => {
-      const countInCluster = 4 + Math.floor(rand() * 2); // 4–5 bông/cụm
+    // Phân bổ bông sen & nụ sen bằng InstancedMesh (Mobile ~48 bông, Desktop ~76 bông -> chỉ 8 draw call tổng)
+    const flowerStems = [];
+    let fullCount = 0, halfCount = 0, budCount = 0, openCount = 0;
+    const maxRipples = isMobile ? 10 : 14;
+
+    clusterCenters.forEach((c, cIdx) => {
+      const countInCluster = isMobile
+        ? (cIdx < 12 ? 3 : 2)
+        : (4 + Math.floor(rand() * 2));
       for (let k = 0; k < countInCluster; k++) {
         const ang = rand() * Math.PI * 2;
         const dist = 0.15 + rand() * 1.75;
@@ -893,14 +967,25 @@
         const mode = rType < 0.52 ? 'full' : (rType < 0.78 ? 'half' : 'bud');
         const stemH = 0.16 + rand() * 0.44;
         const baseY = -0.28 + stemH;
-        const flower = createLotusFlower(0.8 + rand() * 0.42, mode, stemH);
-        flower.position.set(fx, baseY, fz);
-        flower.rotation.y = rand() * Math.PI * 2;
-        flower.userData = { baseY, phase: rand() * Math.PI * 2 };
-        scene.add(flower);
-        floatingLotuses.push(flower);
+        const scale = 0.8 + rand() * 0.42;
+        const rotY = rand() * Math.PI * 2;
+        const phase = rand() * Math.PI * 2;
 
-        if (k === 0 && waterRipples.length < 18) {
+        flowerStems.push({ x: fx, z: fz, h: Math.max(0.12, stemH), rotY });
+        let modeIdx = 0;
+        let openIdx = -1;
+        if (mode === 'full') {
+          modeIdx = fullCount++;
+          openIdx = openCount++;
+        } else if (mode === 'half') {
+          modeIdx = halfCount++;
+          openIdx = openCount++;
+        } else {
+          modeIdx = budCount++;
+        }
+        floatingLotuses.push({ x: fx, baseY, z: fz, scale, rotY, phase, mode, modeIdx, openIdx });
+
+        if (k === 0 && waterRipples.length < maxRipples) {
           const ripple = new THREE.Mesh(
             rippleGeo,
             new THREE.MeshBasicMaterial({ color: 0xdff7f4, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
@@ -914,14 +999,43 @@
       }
     });
 
-    // 18 cánh hoa sen hồng nhạt trôi & xoay cực chậm sát mặt nước quanh các cụm sen
+    if (flowerStems.length) {
+      const flowerStemInst = new THREE.InstancedMesh(curvedStemGeo, stemMat, flowerStems.length);
+      flowerStems.forEach((st, idx) => {
+        dummy.position.set(st.x, -0.28, st.z);
+        dummy.rotation.set(0, st.rotY, 0);
+        dummy.scale.set(1, st.h, 1);
+        dummy.updateMatrix();
+        flowerStemInst.setMatrixAt(idx, dummy.matrix);
+      });
+      flowerStemInst.instanceMatrix.needsUpdate = true;
+      flowerStemInst.frustumCulled = false;
+      scene.add(flowerStemInst);
+    }
+
+    const fullLightInst = fullCount ? new THREE.InstancedMesh(lotusFullGeos.lightGeo, petalMat, fullCount) : null;
+    const fullDeepInst = fullCount ? new THREE.InstancedMesh(lotusFullGeos.deepGeo, petalDeepMat, fullCount) : null;
+    const halfLightInst = halfCount ? new THREE.InstancedMesh(lotusHalfGeos.lightGeo, petalMat, halfCount) : null;
+    const halfDeepInst = halfCount ? new THREE.InstancedMesh(lotusHalfGeos.deepGeo, petalDeepMat, halfCount) : null;
+    const budDeepInst = budCount ? new THREE.InstancedMesh(lotusBudGeos.deepGeo, petalDeepMat, budCount) : null;
+    const podInst = openCount ? new THREE.InstancedMesh(podGeo, podMat, openCount) : null;
+    const stamenInst = openCount ? new THREE.InstancedMesh(stamenRingGeo, stamenMat, openCount) : null;
+
+    [fullLightInst, fullDeepInst, halfLightInst, halfDeepInst, budDeepInst, podInst, stamenInst].forEach((inst) => {
+      if (!inst) return;
+      inst.frustumCulled = false;
+      scene.add(inst);
+    });
+
+    // Cánh hoa sen hồng nhạt trôi & xoay cực chậm (gộp thành 1 InstancedMesh duy nhất)
     const driftingPetals = [];
     const driftingPetalMat = new THREE.MeshStandardMaterial({
       color: 0xfbcfe8,
       roughness: 0.42,
       side: THREE.DoubleSide
     });
-    for (let i = 0; i < 18; i++) {
+    const driftingPetalCount = isMobile ? 12 : 18;
+    for (let i = 0; i < driftingPetalCount; i++) {
       const c = clusterCenters[i % clusterCenters.length];
       let px = c[0], pz = c[1];
       for (let attempt = 0; attempt < 6; attempt++) {
@@ -935,28 +1049,31 @@
         }
       }
       if (isInsideDeck(px, pz)) continue;
-      const petal = new THREE.Mesh(curvedPetalGeo, driftingPetalMat);
       const pScale = 0.34 + rand() * 0.16;
-      petal.scale.set(pScale, pScale * 1.15, pScale * 0.45);
-      petal.rotation.order = 'YXZ';
-      petal.rotation.x = Math.PI / 2 - 0.12;
-      const baseRotY = rand() * Math.PI * 2;
-      petal.rotation.y = baseRotY;
-      petal.position.set(px, -0.265, pz);
-      scene.add(petal);
       driftingPetals.push({
-        mesh: petal,
         baseX: px,
         baseZ: pz,
-        baseRotY,
+        baseRotY: rand() * Math.PI * 2,
+        scaleX: pScale,
+        scaleY: pScale * 1.15,
+        scaleZ: pScale * 0.45,
         driftRadius: 0.18 + rand() * 0.24,
         driftSpeed: 0.14 + rand() * 0.12,
         spinSpeed: (rand() < 0.5 ? 1 : -1) * (0.08 + rand() * 0.1),
         phase: rand() * Math.PI * 2
       });
     }
+    const driftingPetalInst = driftingPetals.length
+      ? new THREE.InstancedMesh(curvedPetalGeo, driftingPetalMat, driftingPetals.length)
+      : null;
+    if (driftingPetalInst) {
+      driftingPetalInst.frustumCulled = false;
+      scene.add(driftingPetalInst);
+    }
+    const driftDummy = new THREE.Object3D();
+    driftDummy.rotation.order = 'YXZ';
 
-    // 3 chú chuồn chuồn nhỏ bay lượn nhẹ phía trên các cụm sen tiền cảnh
+    // Chuồn chuồn nhỏ bay lượn nhẹ (Mobile: 2 con, Desktop: 3 con)
     const dragonflies = [];
     const dragonflyWingGeo = new THREE.PlaneGeometry(0.22, 0.048);
     const dragonflyWingMat = new THREE.MeshBasicMaterial({
@@ -1003,10 +1120,12 @@
     }
     createDragonfly(0x0f766e, -7.8, 0.95, 6.2, 2.2, 1.4, 0.42, 0.2);
     createDragonfly(0xc2410c, -2.0, 1.08, 6.6, 2.0, 1.3, 0.36, 2.4);
-    createDragonfly(0x0369a1, 3.0, 0.88, 8.6, 1.8, 1.5, 0.46, 4.5);
+    if (!isMobile) {
+      createDragonfly(0x0369a1, 3.0, 0.88, 8.6, 1.8, 1.5, 0.46, 4.5);
+    }
 
-    // Hạt ánh sáng (light particles) bay chậm tạo chiều sâu
-    const particleCount = 70;
+    // Hạt ánh sáng (light particles) bay chậm tạo chiều sâu (Mobile: 30, Desktop: 70)
+    const particleCount = isMobile ? 30 : 70;
     const particlePositions = new Float32Array(particleCount * 3);
     const particleMeta = [];
     for (let i = 0; i < particleCount; i++) {
@@ -1030,7 +1149,7 @@
     scene.add(lightParticles);
 
     // =========================================================================
-    // 5. GẮN 21 HOTSPOT & CHẤM SÁNG LÊN MẶT TRƯỚC 2 VÁCH TƯỜNG
+    // 5. GẮN 21 HOTSPOT & CHẤM SÁNG LÊN MẶT TRƯỚC 2 VÁCH TƯỜNG (INSTANCED)
     // =========================================================================
     const clickableMeshes = [];
     const pulseDots = [];
@@ -1042,9 +1161,9 @@
       side: THREE.DoubleSide,
       depthWrite: false
     });
-    const hotspotCoreGeo = new THREE.CircleGeometry(0.10, 24);
-    const hotspotRimGeo = new THREE.RingGeometry(0.10, 0.128, 28);
-    const hotspotHaloGeo = new THREE.RingGeometry(0.142, 0.192, 28);
+    const hotspotCoreGeo = new THREE.CircleGeometry(0.10, 20);
+    const hotspotRimGeo = new THREE.RingGeometry(0.10, 0.128, 22);
+    const hotspotHaloGeo = new THREE.RingGeometry(0.142, 0.192, 22);
     const hotspotCoreMat = new THREE.MeshBasicMaterial({
       color: 0xc2255c,
       transparent: true,
@@ -1059,6 +1178,17 @@
       depthWrite: false
     });
 
+    wall1Group.updateMatrixWorld(true);
+    wall2Group.updateMatrixWorld(true);
+
+    const hotspotCoreInst = new THREE.InstancedMesh(hotspotCoreGeo, hotspotCoreMat, HOTSPOTS.length);
+    const hotspotRimInst = new THREE.InstancedMesh(hotspotRimGeo, hotspotRimMat, HOTSPOTS.length);
+    hotspotCoreInst.frustumCulled = false;
+    hotspotRimInst.frustumCulled = false;
+    scene.add(hotspotCoreInst);
+    scene.add(hotspotRimInst);
+    const dotDummy = new THREE.Object3D();
+
     HOTSPOTS.forEach((item, idx) => {
       const parentGroup = item.wall === 1 ? wall1Group : wall2Group;
       const localX = (item.xPercent / 100 - 0.5) * WALL_WIDTH;
@@ -1067,19 +1197,26 @@
       const h = (item.hPercent / 100) * WALL_HEIGHT;
       const hitMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), hotspotHitMat);
       hitMesh.position.set(localX, localY, 0.05);
+      hitMesh.visible = false; // Ẩn khi render để tốn 0 draw call, chỉ bật tạm lúc raycast khi chạm
       hitMesh.userData = { index: idx, wallGroup: parentGroup };
       parentGroup.add(hitMesh);
       clickableMeshes.push(hitMesh);
 
-      // Điểm sáng nổi bật: tâm đỏ son ấm + viền trắng kem mảnh + vòng hào quang vàng kem lan tỏa
+      // Điểm sáng nổi bật: tâm đỏ son ấm + viền trắng kem mảnh (InstancedMesh) + vòng hào quang vàng kem lan tỏa
       const dotY = localY - h / 2 + 0.18;
-      const core = new THREE.Mesh(hotspotCoreGeo, hotspotCoreMat);
-      core.position.set(localX, dotY, 0.078);
-      parentGroup.add(core);
+      const coreWorldPos = new THREE.Vector3(localX, dotY, 0.078).applyMatrix4(parentGroup.matrixWorld);
+      const rimWorldPos = new THREE.Vector3(localX, dotY, 0.075).applyMatrix4(parentGroup.matrixWorld);
+      const worldQuat = parentGroup.quaternion.clone();
 
-      const rim = new THREE.Mesh(hotspotRimGeo, hotspotRimMat);
-      rim.position.set(localX, dotY, 0.075);
-      parentGroup.add(rim);
+      dotDummy.position.copy(coreWorldPos);
+      dotDummy.quaternion.copy(worldQuat);
+      dotDummy.scale.set(1, 1, 1);
+      dotDummy.updateMatrix();
+      hotspotCoreInst.setMatrixAt(idx, dotDummy.matrix);
+
+      dotDummy.position.copy(rimWorldPos);
+      dotDummy.updateMatrix();
+      hotspotRimInst.setMatrixAt(idx, dotDummy.matrix);
 
       const haloMat = new THREE.MeshBasicMaterial({
         color: 0xfde68a,
@@ -1092,8 +1229,10 @@
       halo.position.set(localX, dotY, 0.07);
       parentGroup.add(halo);
 
-      pulseDots.push({ core, rim, halo, phase: idx * 0.38 });
+      pulseDots.push({ idx, coreWorldPos, rimWorldPos, worldQuat, halo, phase: idx * 0.38 });
     });
+    hotspotCoreInst.instanceMatrix.needsUpdate = true;
+    hotspotRimInst.instanceMatrix.needsUpdate = true;
 
     // =========================================================================
     // 6. ĐIỀU KHIỂN CAMERA & POPUP 2D
@@ -1124,6 +1263,35 @@
     const _tmpCenter = new THREE.Vector3();
     const _tmpNormal = new THREE.Vector3();
 
+    const SIN_ANGLE = Math.sin(ANGLE_RAD);
+    const COS_ANGLE = Math.cos(ANGLE_RAD);
+
+    function clampPosInFrontOfWalls(pos) {
+      // Vách 1: luôn giữ z >= 2.8 khi camera ở vùng phía trước Vách 1
+      if (pos.x <= HINGE_X + 1.5 && pos.z < 2.8) {
+        pos.z = 2.8;
+      }
+      // Vách 2 (xoay 120°): chuyển tọa độ sang hệ cục bộ của Vách 2 và đẩy ra pháp tuyến nếu lz < 2.8
+      const dx = pos.x - HINGE_X;
+      const dz = pos.z;
+      const lz = -dx * SIN_ANGLE + dz * COS_ANGLE;
+      if (lz < 2.8) {
+        const push = 2.8 - lz;
+        pos.x -= SIN_ANGLE * push;
+        pos.z += COS_ANGLE * push;
+      }
+      // Kiểm tra lại ranh giới Vách 1 ở góc giao 120°
+      if (pos.x <= HINGE_X + 1.5 && pos.z < 2.8) {
+        pos.z = 2.8;
+      }
+    }
+
+    function clampCameraInFrontOfWalls() {
+      if (targetLookAt.z < 0.2) targetLookAt.z = 0.2;
+      clampPosInFrontOfWalls(targetCamPos);
+      clampPosInFrontOfWalls(camera.position);
+    }
+
     function clearPendingModal() {
       if (pendingModalTimer) {
         clearTimeout(pendingModalTimer);
@@ -1137,6 +1305,7 @@
       const isPortrait = w < h;
       targetCamPos.set(isPortrait ? -4.2 : -3.8, isPortrait ? 4.3 : 4.0, isPortrait ? 18.5 : 15.5);
       targetLookAt.set(-0.5, 3.6, 2.5);
+      clampCameraInFrontOfWalls();
       setActiveNavButton('nav-overview');
     }
 
@@ -1149,6 +1318,7 @@
       _tmpNormal.set(0, 0, 1).applyQuaternion(group.quaternion);
       targetLookAt.copy(_tmpCenter);
       targetCamPos.copy(_tmpCenter).addScaledVector(_tmpNormal, isPortrait ? 18.5 : 13.8);
+      clampCameraInFrontOfWalls();
       setActiveNavButton(wallNum === 1 ? 'nav-wall-1' : 'nav-wall-2');
     }
 
@@ -1161,6 +1331,7 @@
       _tmpNormal.set(0, 0, 1).applyQuaternion(group.quaternion);
       targetLookAt.copy(_tmpCenter);
       targetCamPos.copy(_tmpCenter).addScaledVector(_tmpNormal, 4.8);
+      clampCameraInFrontOfWalls();
       document.getElementById('current-index-label').textContent = `${currentIndex + 1}/${HOTSPOTS.length}`;
       if (openPopupAfter) {
         pendingModalTimer = setTimeout(() => {
@@ -1170,15 +1341,19 @@
       }
     }
 
-    let isDragging = false, hasDragged = false, prevX = 0, prevY = 0, downPos = { x: 0, y: 0 };
+    let isDragging = false, hasDragged = false, prevX = 0, prevY = 0;
+    const downPos = { x: 0, y: 0 };
     const activePointers = new Map();
     let prevPinchDist = null;
     let wasPinching = false;
 
     function applyZoomDelta(delta) {
+      const { w, h } = getViewportSize();
+      const minDist = w < h ? 4.2 : 3.5;
       _camDir.subVectors(targetLookAt, targetCamPos);
-      const nextDist = Math.max(3.2, Math.min(15.5, _camDir.length() + delta));
+      const nextDist = Math.max(minDist, Math.min(15.5, _camDir.length() + delta));
       targetCamPos.copy(targetLookAt).addScaledVector(_camDir.normalize(), -nextDist);
+      clampCameraInFrontOfWalls();
     }
 
     container.addEventListener('pointerdown', (e) => {
@@ -1190,26 +1365,39 @@
         wasPinching = false;
         prevX = e.clientX;
         prevY = e.clientY;
-        downPos = { x: e.clientX, y: e.clientY };
+        downPos.x = e.clientX;
+        downPos.y = e.clientY;
       } else if (activePointers.size >= 2) {
         isDragging = false;
         hasDragged = true;
         wasPinching = true;
-        const pts = Array.from(activePointers.values());
-        prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        let p0 = null, p1 = null;
+        for (const pt of activePointers.values()) {
+          if (!p0) p0 = pt;
+          else { p1 = pt; break; }
+        }
+        prevPinchDist = p0 && p1 ? Math.hypot(p0.x - p1.x, p0.y - p1.y) : null;
       }
     });
     window.addEventListener('pointermove', (e) => {
-      if (activePointers.has(e.pointerId)) {
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const tracked = activePointers.get(e.pointerId);
+      if (tracked) {
+        tracked.x = e.clientX;
+        tracked.y = e.clientY;
       }
       if (activePointers.size >= 2) {
-        const pts = Array.from(activePointers.values());
-        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (prevPinchDist !== null) {
-          applyZoomDelta((prevPinchDist - dist) * 0.045);
+        let p0 = null, p1 = null;
+        for (const pt of activePointers.values()) {
+          if (!p0) p0 = pt;
+          else { p1 = pt; break; }
         }
-        prevPinchDist = dist;
+        if (p0 && p1) {
+          const dist = Math.hypot(p0.x - p1.x, p0.y - p1.y);
+          if (prevPinchDist !== null) {
+            applyZoomDelta((prevPinchDist - dist) * 0.045);
+          }
+          prevPinchDist = dist;
+        }
         return;
       }
       if (!isDragging) return;
@@ -1225,6 +1413,7 @@
       targetLookAt.x = Math.max(-8, Math.min(8, targetLookAt.x));
       const nextY = Math.max(1.5, Math.min(6.8, targetCamPos.y + dy * 0.015));
       targetCamPos.y = nextY; targetLookAt.y = nextY;
+      clampCameraInFrontOfWalls();
     });
     container.addEventListener('wheel', (e) => {
       if (!modal.classList.contains('hidden') || !lightbox.classList.contains('hidden')) return;
@@ -1259,7 +1448,9 @@
           mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(mouse, camera);
+          for (let i = 0; i < clickableMeshes.length; i++) clickableMeshes[i].visible = true;
           const hits = raycaster.intersectObjects(clickableMeshes);
+          for (let i = 0; i < clickableMeshes.length; i++) clickableMeshes[i].visible = false;
           if (hits.length > 0) focusHotspot(hits[0].object.userData.index, true);
         }
       }
@@ -1270,6 +1461,11 @@
     const modal = document.getElementById('modal-overlay');
     const modalCard = document.getElementById('modal-card');
     let modalCloseTimer = null;
+    let isModalOpen = false;
+    let isLightboxOpen = false;
+    function isOverlayOpen() {
+      return isModalOpen || isLightboxOpen;
+    }
 
     function setModalImageWithFallback(imgEl, item) {
       const primarySrc = item.popupImage || cropHotspotPreview(item);
@@ -1336,6 +1532,8 @@
         modalCard.classList.remove('scale-95', 'opacity-0');
         modalCard.classList.add('scale-100', 'opacity-100');
       };
+      isModalOpen = true;
+      stopRenderLoop();
       if (modal.classList.contains('hidden')) {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -1346,6 +1544,7 @@
     }
     function closeModal() {
       clearPendingModal();
+      isModalOpen = false;
       modal.classList.remove('opacity-100');
       modal.classList.add('opacity-0');
       modalCard.classList.remove('scale-100', 'opacity-100');
@@ -1356,6 +1555,9 @@
         modal.classList.remove('flex');
         modalCloseTimer = null;
       }, 240);
+      if (!document.hidden && !isLightboxOpen) {
+        startRenderLoop();
+      }
     }
     const lightbox = document.getElementById('lightbox-overlay');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -1365,6 +1567,8 @@
     function openLightbox() {
       const src = document.getElementById('modal-img').src;
       if (!src) return;
+      isLightboxOpen = true;
+      stopRenderLoop();
       lightboxImg.src = src;
       lightboxImg.alt = document.getElementById('modal-img').alt || '';
       const capText = document.getElementById('modal-caption').textContent.trim();
@@ -1388,6 +1592,7 @@
     }
 
     function closeLightbox() {
+      isLightboxOpen = false;
       lightbox.classList.remove('opacity-100');
       lightbox.classList.add('opacity-0');
       if (lightboxCloseTimer) clearTimeout(lightboxCloseTimer);
@@ -1396,6 +1601,9 @@
         lightbox.classList.remove('flex');
         lightboxCloseTimer = null;
       }, 200);
+      if (!document.hidden && !isModalOpen) {
+        startRenderLoop();
+      }
     }
 
     document.getElementById('modal-img').onclick = openLightbox;
@@ -1424,23 +1632,49 @@
     scene.updateMatrixWorld(true);
     setOverview();
     camera.position.copy(targetCamPos);
+    clampCameraInFrontOfWalls();
 
     let elapsedTime = 0;
     let lastFrameTime = performance.now();
     let rafId = null;
 
     function animate(now) {
+      if (document.hidden || isOverlayOpen()) {
+        rafId = null;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
-      if (document.hidden) return;
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
       elapsedTime += dt;
       const t = elapsedTime;
+
+      // Cập nhật InstancedMesh cho toàn bộ hoa sen (nở rộ, hé nở, nụ, gương sen, vòng nhụy)
       for (let i = 0; i < floatingLotuses.length; i++) {
         const f = floatingLotuses[i];
-        f.position.y = f.userData.baseY + Math.sin(t * 1.4 + f.userData.phase) * 0.03;
-        f.rotation.z = Math.sin(t * 1.1 + f.userData.phase) * 0.025;
+        dummy.position.set(f.x, f.baseY + Math.sin(t * 1.4 + f.phase) * 0.03, f.z);
+        dummy.rotation.set(0, f.rotY, Math.sin(t * 1.1 + f.phase) * 0.025);
+        dummy.scale.setScalar(f.scale);
+        dummy.updateMatrix();
+        if (f.mode === 'full') {
+          fullLightInst.setMatrixAt(f.modeIdx, dummy.matrix);
+          fullDeepInst.setMatrixAt(f.modeIdx, dummy.matrix);
+        } else if (f.mode === 'half') {
+          halfLightInst.setMatrixAt(f.modeIdx, dummy.matrix);
+          halfDeepInst.setMatrixAt(f.modeIdx, dummy.matrix);
+        } else {
+          budDeepInst.setMatrixAt(f.modeIdx, dummy.matrix);
+        }
+        if (f.openIdx !== -1) {
+          podInst.setMatrixAt(f.openIdx, dummy.matrix);
+          stamenInst.setMatrixAt(f.openIdx, dummy.matrix);
+        }
       }
+      if (fullLightInst) { fullLightInst.instanceMatrix.needsUpdate = true; fullDeepInst.instanceMatrix.needsUpdate = true; }
+      if (halfLightInst) { halfLightInst.instanceMatrix.needsUpdate = true; halfDeepInst.instanceMatrix.needsUpdate = true; }
+      if (budDeepInst) budDeepInst.instanceMatrix.needsUpdate = true;
+      if (podInst) { podInst.instanceMatrix.needsUpdate = true; stamenInst.instanceMatrix.needsUpdate = true; }
+
       for (let i = 0; i < waterRipples.length; i++) {
         const r = waterRipples[i];
         const cycle = (t * 0.32 + r.userData.phase) % 1;
@@ -1448,13 +1682,24 @@
         r.scale.set(s, s, 1);
         r.material.opacity = (1 - cycle) * 0.28;
       }
-      for (let i = 0; i < driftingPetals.length; i++) {
-        const p = driftingPetals[i];
-        const ang = t * p.driftSpeed + p.phase;
-        p.mesh.position.x = p.baseX + Math.cos(ang) * p.driftRadius;
-        p.mesh.position.z = p.baseZ + Math.sin(ang * 0.8) * p.driftRadius;
-        p.mesh.rotation.y = p.baseRotY + t * p.spinSpeed;
+
+      if (driftingPetalInst) {
+        for (let i = 0; i < driftingPetals.length; i++) {
+          const p = driftingPetals[i];
+          const ang = t * p.driftSpeed + p.phase;
+          driftDummy.position.set(
+            p.baseX + Math.cos(ang) * p.driftRadius,
+            -0.265,
+            p.baseZ + Math.sin(ang * 0.8) * p.driftRadius
+          );
+          driftDummy.rotation.set(Math.PI / 2 - 0.12, p.baseRotY + t * p.spinSpeed, 0);
+          driftDummy.scale.set(p.scaleX, p.scaleY, p.scaleZ);
+          driftDummy.updateMatrix();
+          driftingPetalInst.setMatrixAt(i, driftDummy.matrix);
+        }
+        driftingPetalInst.instanceMatrix.needsUpdate = true;
       }
+
       for (let i = 0; i < dragonflies.length; i++) {
         const d = dragonflies[i];
         const u = t * d.speed + d.phase;
@@ -1471,6 +1716,7 @@
           wing.pivot.rotation.z = wing.side * Math.sin(t * 42 + d.phase + wing.phaseOff) * 0.52;
         }
       }
+
       const pAttr = particleGeo.attributes.position;
       for (let i = 0; i < particleCount; i++) {
         const m = particleMeta[i];
@@ -1484,20 +1730,30 @@
         const breath = (wave + 1) * 0.5;
         const coreScale = 0.94 + wave * 0.08;
         const haloScale = 0.92 + breath * 0.44;
-        d.core.scale.set(coreScale, coreScale, 1);
-        d.rim.scale.set(coreScale, coreScale, 1);
+        dotDummy.quaternion.copy(d.worldQuat);
+        dotDummy.scale.set(coreScale, coreScale, 1);
+        dotDummy.position.copy(d.coreWorldPos);
+        dotDummy.updateMatrix();
+        hotspotCoreInst.setMatrixAt(d.idx, dotDummy.matrix);
+        dotDummy.position.copy(d.rimWorldPos);
+        dotDummy.updateMatrix();
+        hotspotRimInst.setMatrixAt(d.idx, dotDummy.matrix);
         d.halo.scale.set(haloScale, haloScale, 1);
         d.halo.material.opacity = 0.58 - breath * 0.34;
       }
+      hotspotCoreInst.instanceMatrix.needsUpdate = true;
+      hotspotRimInst.instanceMatrix.needsUpdate = true;
+
       const lerpAlpha = 1 - Math.pow(0.92, dt * 60);
       camera.position.lerp(targetCamPos, lerpAlpha);
       currentLookAt.lerp(targetLookAt, lerpAlpha);
+      clampCameraInFrontOfWalls();
       camera.lookAt(currentLookAt);
       renderer.render(scene, camera);
     }
 
     function startRenderLoop() {
-      if (rafId !== null) return;
+      if (rafId !== null || document.hidden || isOverlayOpen()) return;
       lastFrameTime = performance.now();
       rafId = requestAnimationFrame(animate);
     }
@@ -1510,7 +1766,7 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
+      if (document.hidden || isOverlayOpen()) {
         stopRenderLoop();
       } else {
         startRenderLoop();
@@ -1522,8 +1778,11 @@
       if (w <= 0 || h <= 0) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
       renderer.setSize(w, h, false);
+      if (rafId === null && !document.hidden) {
+        renderer.render(scene, camera);
+      }
     }
 
     if (typeof ResizeObserver !== 'undefined') {
