@@ -101,7 +101,7 @@
     <div class="pointer-events-auto bg-white/95 text-red-900 border border-amber-200/80 shadow-sm rounded-xl px-3.5 py-2 flex items-center gap-3 min-w-0 max-w-full">
       <div class="w-2 h-8 shrink-0 rounded-full bg-gradient-to-b from-red-800 to-amber-500"></div>
       <div class="min-w-0">
-        <h1 class="font-serif-title text-sm sm:text-base font-bold text-red-900 leading-tight break-words">Không Gian Văn Hóa Hồ Chí Minh</h1>
+        <h1 class="font-serif-title text-sm sm:text-base font-bold text-red-900 leading-tight break-words uppercase">KHÔNG GIAN VĂN HÓA HỒ CHÍ MINH</h1>
       </div>
     </div>
     <div class="pointer-events-auto flex items-center gap-1.5 bg-white/95 border border-stone-200 shadow-sm rounded-xl p-1 overflow-x-auto max-w-full">
@@ -141,18 +141,17 @@
         <p id="modal-caption" class="hidden text-xs text-stone-600 mt-2.5 italic text-center leading-relaxed px-2 min-w-0 [overflow-wrap:anywhere]"></p>
       </div>
       <div class="md:w-[42%] min-w-0 modal-text-col-h flex flex-col bg-[#fffdf9] text-stone-900">
-        <div class="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 border-b border-amber-200/50 min-w-0">
+        <div class="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 border-b border-amber-200/50 min-w-0">
           <div class="flex items-start justify-between gap-3 min-w-0">
-            <div class="min-w-0">
-              <div id="modal-badge" class="font-serif-title text-2xl sm:text-3xl font-black text-red-800 tracking-tight leading-none [overflow-wrap:anywhere]"></div>
-              <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-red-800 via-amber-500 to-amber-300/50 my-3"></div>
+            <div class="flex-1 min-w-0">
+              <div id="modal-badge" class="font-serif-title text-xl sm:text-2xl font-black text-red-800 tracking-tight leading-snug [overflow-wrap:anywhere]"></div>
+              <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-red-800 via-amber-500 to-amber-300/50 mt-3"></div>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2.5 shrink-0 pt-0.5">
               <span id="modal-counter" class="text-[11px] font-semibold tracking-widest text-amber-800/75 tabular-nums">01 / 21</span>
               <button id="modal-close" aria-label="Đóng" class="w-8 h-8 rounded-full bg-[#f5f0e6] hover:bg-amber-100/80 border border-amber-200/80 text-stone-700 font-bold text-lg flex items-center justify-center transition">×</button>
             </div>
           </div>
-          <h2 id="modal-title" class="font-serif-title text-base sm:text-lg font-bold text-stone-900 leading-snug min-w-0 [overflow-wrap:anywhere]"></h2>
         </div>
         <div id="modal-content" class="px-5 py-4 sm:px-6 sm:py-5 overflow-y-auto custom-scroll text-sm sm:text-[15px] leading-7 text-stone-700 space-y-3.5 flex-1 min-w-0 min-h-0"></div>
         <div class="px-5 py-3.5 sm:px-6 border-t border-amber-200/60 bg-[#faf6ee] flex items-center justify-between gap-2 shrink-0">
@@ -226,95 +225,128 @@
     const HINGE_X = 2.0;
     // Tọa độ % (0–100): xPercent từ trái sang phải, yPercent từ trên xuống dưới
     // Bạn có thể thêm trường popupImage: "./public/assets/..." cho từng mục nếu muốn hiện ảnh nét riêng
+    const POPUP_IMAGE_BASE = isFileProtocol ? "./public/assets/aistudio/" : "/assets/aistudio/";
+    function getPopupImageCandidates(item) {
+      const fileName = `${item.id}.webp`;
+      const list = isFileProtocol
+        ? [
+            `./public/assets/aistudio/${fileName}`,
+            `./assets/aistudio/${fileName}`,
+            `/assets/aistudio/${fileName}`
+          ]
+        : [
+            `/assets/aistudio/${fileName}`,
+            `./public/assets/aistudio/${fileName}`,
+            `./assets/aistudio/${fileName}`
+          ];
+      if (item.popupImage && !list.includes(item.popupImage)) {
+        list.unshift(item.popupImage);
+      }
+      return list;
+    }
+
     const HOTSPOTS = [
       // ==================== VÁCH 1 (1890 – 1946) ====================
       {
         id: "v1-01", wall: 1, xPercent: 12.2, yPercent: 88.5, wPercent: 23.6, hPercent: 21.5,
-        year: "1890",
+        popupImage: `${POPUP_IMAGE_BASE}v1-01.webp`,
+        year: "Ngày 19-5-1890",
         title: "Quê hương Làng Sen (19/5/1890)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người được sinh ra tại làng Kim Liên, xã Nam Liên (nay là xã Kim Liên), huyện Nam Đàn, tỉnh Nghệ An, lấy tên Nguyễn Sinh Cung.\n\nẢnh: Làng Sen quê Bác."
       },
       {
         id: "v1-02", wall: 1, xPercent: 33.5, yPercent: 32.2, wPercent: 18.4, hPercent: 20.8,
-        year: "1907–1908",
+        popupImage: `${POPUP_IMAGE_BASE}v1-02.webp`,
+        year: "Năm 1907-1908",
         title: "Thời niên thiếu tại Trường Quốc học Huế",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người lấy tên là Nguyễn Tất Thành và vào học tại Quốc học Huế.\n\nẢnh: Trường Quốc học Huế là ngôi trường mà người thanh niên yêu nước Nguyễn Tất Thành - Chủ tịch Hồ Chí Minh từng theo học vào những năm đầu thế kỷ XX."
       },
       {
         id: "v1-03", wall: 1, xPercent: 28.6, yPercent: 64.5, wPercent: 16.2, hPercent: 21.2,
-        year: "1910",
+        popupImage: `${POPUP_IMAGE_BASE}v1-03.webp`,
+        year: "Năm 1910",
         title: "Dạy học tại Trường Dục Thanh (Phan Thiết)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Trên đường vào Sài Gòn, Người dừng chân tại Phan Thiết và làm thầy giáo dạy học tại Trường Dục Thanh.\n\nẢnh: Trường Dục Thanh, nơi Bác sống và dạy học tại Thành phố Phan Thiết, tỉnh Bình Thuận."
       },
       {
         id: "v1-04", wall: 1, xPercent: 34.6, yPercent: 87.2, wPercent: 20.2, hPercent: 22.8,
-        year: "1911",
+        popupImage: `${POPUP_IMAGE_BASE}v1-04.webp`,
+        year: "Ngày 5-6-1911",
         title: "Rời Bến Nhà Rồng tìm đường cứu nước (5/6/1911)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người lên tàu Amiral Latouche - Tréville rời bến Nhà Rồng (Sài Gòn) lên đường sang các nước phương Tây tìm đường cứu nước, với tên gọi Văn Ba.\n\nẢnh: Bến Nhà Rồng, tên chính thức là Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh."
       },
       {
         id: "v1-05", wall: 1, xPercent: 49.5, yPercent: 36.6, wPercent: 10.6, hPercent: 28.6,
-        year: "1919",
+        popupImage: `${POPUP_IMAGE_BASE}v1-05.webp`,
+        year: "Ngày 18-6-1919",
         title: "Bản Yêu sách của Nhân dân An Nam",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Ngày 18-6-1919: Người lấy tên Nguyễn Ái Quốc và gửi đến Hội nghị hòa bình Versailles Bản “Yêu sách của Nhân dân An Nam”."
       },
       {
         id: "v1-06", wall: 1, xPercent: 62.0, yPercent: 33.4, wPercent: 11.8, hPercent: 18.6,
-        year: "1920",
+        popupImage: `${POPUP_IMAGE_BASE}v1-06.webp`,
+        year: "Năm 1920",
         title: "Đại hội Tours (Pháp)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc dự Đại hội Toàn quốc lần thứ XVIII Đảng Xã hội Pháp tại Thành phố Tours, tại đó Đại hội bỏ phiếu tán thành Quốc tế Cộng sản.\n\nẢnh: Nguyễn Ái Quốc tại Đại hội toàn quốc lần thứ XVIII Đảng Xã hội Pháp năm 1920."
       },
       {
         id: "v1-07", wall: 1, xPercent: 54.1, yPercent: 60.8, wPercent: 12.8, hPercent: 15.2,
-        year: "1921",
+        popupImage: `${POPUP_IMAGE_BASE}v1-07.webp`,
+        year: "Năm 1921",
         title: "Hội Liên hiệp các dân tộc thuộc địa & Báo Le Paria",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc tham gia thành lập Hội Liên hiệp các dân tộc thuộc địa Pháp; xuất bản tờ báo “Le Paria” (Người cùng khổ) ở Pháp (1922).\n\nẢnh: Chân dung Nhà báo Nguyễn Ái Quốc và một trong những số báo của tờ “Le Paria”."
       },
       {
         id: "v1-08", wall: 1, xPercent: 62.0, yPercent: 88.0, wPercent: 11.8, hPercent: 15.8,
-        year: "1927",
+        popupImage: `${POPUP_IMAGE_BASE}v1-08.webp`,
+        year: "Năm 1927",
         title: "Tác phẩm Đường cách mệnh",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Tác phẩm “Đường cách mệnh” của Người được xuất bản, là kim chỉ nam cho đường lối cách mạng Việt Nam."
       },
       {
         id: "v1-09", wall: 1, xPercent: 75.8, yPercent: 21.6, wPercent: 12.8, hPercent: 18.6,
-        year: "1930",
+        popupImage: `${POPUP_IMAGE_BASE}v1-09.webp`,
+        year: "Ngày 3-2-1930",
         title: "Hội nghị thành lập Đảng Cộng sản Việt Nam (3/2/1930)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc chủ tọa Hội nghị thành lập Đảng họp tại Cửu Long (gần Hồng Kông). Hội nghị đã thông qua Chính cương vắn tắt, Sách lược vắn tắt, Điều lệ Đảng do chính Người soạn thảo và thống nhất 3 tổ chức Cộng sản Việt Nam lấy tên gọi là Đảng Cộng sản Việt Nam.\n\nẢnh: Tranh ký họa tái hiện Hội nghị thành lập Đảng Cộng sản Việt Nam vào ngày 3-2-1930 tại Cửu Long (gần Hồng Kông - Trung Quốc), do Nguyễn Ái Quốc làm chủ tọa."
       },
       {
         id: "v1-10", wall: 1, xPercent: 75.8, yPercent: 58.1, wPercent: 12.8, hPercent: 15.4,
-        year: "1941",
+        popupImage: `${POPUP_IMAGE_BASE}v1-10.webp`,
+        year: "Ngày 28-1-1941",
         title: "Trở về Tổ quốc trực tiếp lãnh đạo cách mạng (28/1/1941)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc về nước tiếp tục lãnh đạo phong trào cách mạng sau 30 năm bôn ba tìm đường cứu nước.\n\nẢnh: Bác Hồ làm việc tại chiến khu Việt Bắc trong thời kỳ kháng chiến chống Pháp."
       },
       {
         id: "v1-11", wall: 1, xPercent: 91.7, yPercent: 36.0, wPercent: 15.8, hPercent: 20.4,
-        year: "1942–1943",
+        popupImage: `${POPUP_IMAGE_BASE}v1-11.webp`,
+        year: "Năm 1942-1943",
         title: "Tập thơ Nhật ký trong tù",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người bị chính quyền Tưởng Giới Thạch bắt giam tại các nhà lao ở tỉnh Quảng Tây (Trung Quốc). Trong thời gian này, Bác viết tập thơ “Ngục trung nhật ký” (Nhật ký trong tù), gồm 134 bài theo thể Đường luật.\n\nẢnh: Tập thơ “Nhật ký trong tù” của Chủ tịch Hồ Chí Minh đã được dịch ra hàng chục ngôn ngữ trên khắp thế giới."
       },
       {
         id: "v1-12", wall: 1, xPercent: 95.2, yPercent: 55.7, wPercent: 8.9, hPercent: 14.0,
-        year: "1945",
+        popupImage: `${POPUP_IMAGE_BASE}v1-12.webp`,
+        year: "Ngày 2-9-1945",
         title: "Đọc bản Tuyên ngôn Độc lập (2/9/1945)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Tại Quảng trường Ba Đình (Hà Nội), thay mặt Chính phủ lâm thời, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.\n\nẢnh: Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập."
       },
       {
         id: "v1-13", wall: 1, xPercent: 91.7, yPercent: 83.4, wPercent: 15.8, hPercent: 21.6,
-        year: "1946",
+        popupImage: `${POPUP_IMAGE_BASE}v1-13.webp`,
+        year: "Năm 1946",
         title: "Quốc hội khóa I bầu làm Chủ tịch nước",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Tại kỳ họp thứ nhất Quốc hội khóa I, Người được bầu làm Chủ tịch nước Việt Nam Dân chủ Cộng hòa.\n\nẢnh: Chính phủ nước Việt Nam Dân chủ Cộng hòa được Quốc hội khóa I, kỳ họp thứ hai, tháng 11-1946 bầu ra."
@@ -322,56 +354,64 @@
       // ==================== VÁCH 2 (1946 – 1990 & BÁO CHÍ) ====================
       {
         id: "v2-01", wall: 2, xPercent: 8.7, yPercent: 20.5, wPercent: 14.6, hPercent: 18.2,
-        year: "1946",
+        popupImage: `${POPUP_IMAGE_BASE}v2-01.webp`,
+        year: "Ngày 19-12-1946",
         title: "Lời kêu gọi toàn quốc kháng chiến (19/12/1946)",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Hồ Chủ tịch ra Lời kêu gọi toàn quốc kháng chiến, chống thực dân Pháp xâm lược, bảo vệ độc lập, tự do của Tổ quốc, bảo vệ và phát triển những thành quả của Cách mạng Tháng Tám.\n\nẢnh: Bút tích “Lời kêu gọi toàn quốc kháng chiến” của Hồ Chủ tịch."
       },
       {
         id: "v2-02", wall: 2, xPercent: 8.7, yPercent: 56.6, wPercent: 14.6, hPercent: 24.4,
-        year: "1951",
+        popupImage: `${POPUP_IMAGE_BASE}v2-02.webp`,
+        year: "Năm 1951",
         title: "Đại hội lần thứ II của Đảng",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Tại Đại hội lần thứ II của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng.\n\nẢnh: Đại hội Đại biểu toàn quốc lần thứ II họp từ ngày 11 đến 19.2.1951 tại Chiêm Hóa, Tuyên Quang."
       },
       {
         id: "v2-03", wall: 2, xPercent: 30.0, yPercent: 27.6, wPercent: 24.6, hPercent: 19.4,
-        year: "1953–1954",
+        popupImage: `${POPUP_IMAGE_BASE}v2-03.webp`,
+        year: "Năm 1953-1954",
         title: "Chiến thắng lịch sử Điện Biên Phủ",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Dưới sự lãnh đạo của Trung ương Đảng, đứng đầu là Chủ tịch Hồ Chí Minh, cuộc kháng chiến của nhân dân Việt Nam chống thực dân Pháp xâm lược đã giành được thắng lợi to lớn, kết thúc bằng chiến thắng Điện Biên Phủ “lừng lẫy năm châu, chấn động địa cầu”.\n\nẢnh: Bộ chỉ huy Chiến dịch Điện Biên Phủ - Chủ tịch Hồ Chí Minh (giữa), Đại tướng, Tổng Tư lệnh Võ Nguyên Giáp (ngoài cùng bên phải) và các đồng chí trong Bộ Chỉ huy chiến dịch; Chiến thắng Điện Biên Phủ ngày 7-5-1954 đi vào lịch sử."
       },
       {
         id: "v2-04", wall: 2, xPercent: 30.0, yPercent: 54.5, wPercent: 24.6, hPercent: 20.0,
-        year: "1965",
+        popupImage: `${POPUP_IMAGE_BASE}v2-04.webp`,
+        year: "Năm 1965",
         title: "Bút tích Di chúc của Chủ tịch Hồ Chí Minh",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Năm 1965, Chủ tịch Hồ Chí Minh bắt đầu viết Di chúc.\n\nẢnh: Bút tích Di chúc của Chủ tịch Hồ Chí Minh."
       },
       {
         id: "v2-05", wall: 2, xPercent: 52.6, yPercent: 22.0, wPercent: 17.2, hPercent: 19.6,
-        year: "1960",
+        popupImage: `${POPUP_IMAGE_BASE}v2-05.webp`,
+        year: "Năm 1960",
         title: "Đại hội lần thứ III của Đảng",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Tại Đại hội lần thứ III của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng Lao động Việt Nam.\n\nẢnh: Tại Đại hội lần thứ III của Đảng Lao động Việt Nam năm 1960."
       },
       {
         id: "v2-06", wall: 2, xPercent: 62.0, yPercent: 54.1, wPercent: 13.8, hPercent: 14.4,
-        year: "1969",
+        popupImage: `${POPUP_IMAGE_BASE}v2-06.webp`,
+        year: "Ngày 2-9-1969",
         title: "Ngày 2/9/1969 — Tiếc thương vô hạn",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Chủ tịch Hồ Chí Minh qua đời trong sự tiếc nuối của dân tộc Việt Nam và nhân dân thế giới."
       },
       {
         id: "v2-07", wall: 2, xPercent: 60.0, yPercent: 84.3, wPercent: 17.6, hPercent: 21.0,
-        year: "1990",
+        popupImage: `${POPUP_IMAGE_BASE}v2-07.webp`,
+        year: "Năm 1990",
         title: "UNESCO vinh danh Danh nhân văn hóa thế giới",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Chủ tịch Hồ Chí Minh được UNESCO phong tặng danh hiệu “Anh hùng giải phóng dân tộc, Danh nhân văn hóa thế giới”.\n\nẢnh: Công viên Tượng đài Chủ tịch Hồ Chí Minh (Quận 1, TP.HCM)."
       },
       {
         id: "v2-08", wall: 2, xPercent: 87.0, yPercent: 29.9, wPercent: 21.2, hPercent: 50.6,
-        year: "BÁO CHÍ",
+        popupImage: `${POPUP_IMAGE_BASE}v2-08.webp`,
+        year: "BÁC HỒ VỚI BÁO CHÍ CÁCH MẠNG VIỆT NAM",
         title: "Bác Hồ với Báo chí Cách mạng Việt Nam",
         source: "Vách 2 • Tư liệu TTXVN",
         content: "Hồ Chí Minh — Người thầy vĩ đại của những người làm báo cách mạng Việt Nam.\n\nTại Đại hội lần thứ III những người viết báo Việt Nam, Chủ tịch Hồ Chí Minh căn dặn: “Cán bộ báo chí cũng là chiến sĩ cách mạng. Cây bút, trang giấy là vũ khí sắc bén” (8-9-1962).\n\nẢnh: Chủ tịch Hồ Chí Minh với các nhà báo và nhân viên phục vụ Đại hội Đảng toàn quốc lần thứ III (9-1960) • Ảnh tư liệu Thông tấn xã Việt Nam."
@@ -626,14 +666,14 @@
           mat.needsUpdate = true;
           loadedWallImages[wallNum] = tex.image;
           resolvedWallImageUrls[wallNum] = url;
-          // Nếu người dùng đã mở Popup trước khi ảnh vách kịp tải xong, tự động cập nhật sang ảnh cắt sắc nét
+          // Nếu Popup đang dùng ảnh dự phòng từ vách trước khi ảnh vách kịp tải xong, tự động cập nhật sang ảnh cắt sắc nét
           const openModalEl = document.getElementById('modal-overlay');
           if (openModalEl && !openModalEl.classList.contains('hidden')) {
             const activeItem = HOTSPOTS[currentIndex];
-            if (activeItem && activeItem.wall === wallNum && !activeItem.popupImage) {
+            const modalImgEl = document.getElementById('modal-img');
+            if (activeItem && activeItem.wall === wallNum && modalImgEl && modalImgEl.dataset.usingWallFallback === '1') {
               const cropped = cropHotspotPreview(activeItem);
-              const modalImgEl = document.getElementById('modal-img');
-              if (modalImgEl) modalImgEl.src = cropped;
+              modalImgEl.src = cropped;
               const openLightboxEl = document.getElementById('lightbox-overlay');
               const openLightboxImg = document.getElementById('lightbox-img');
               if (openLightboxEl && !openLightboxEl.classList.contains('hidden') && openLightboxImg) {
@@ -701,10 +741,10 @@
     scene.add(wall2Group);
     buildWallPanel(2, wall2Group);
 
-    // Trụ viền vàng đồng tại góc nối 120°
+    // Trụ đứng nối góc xám xanh nhạt tại góc nối 120°
     const cornerPillar = new THREE.Mesh(
       new THREE.CylinderGeometry(0.14, 0.14, WALL_HEIGHT, 16),
-      new THREE.MeshStandardMaterial({ color: 0xb08948, roughness: 0.35, metalness: 0.25 })
+      new THREE.MeshStandardMaterial({ color: 0xb8c7ce, roughness: 0.45, metalness: 0.15 })
     );
     cornerPillar.position.set(HINGE_X, WALL_HEIGHT / 2, 0.02);
     scene.add(cornerPillar);
@@ -1103,81 +1143,6 @@
     const driftDummy = new THREE.Object3D();
     driftDummy.rotation.order = 'YXZ';
 
-    // Chuồn chuồn nhỏ bay lượn nhẹ (Mobile: 2 con, Desktop: 3 con)
-    const dragonflies = [];
-    const dragonflyWingGeo = new THREE.PlaneGeometry(0.22, 0.048);
-    const dragonflyWingMat = new THREE.MeshBasicMaterial({
-      color: 0xfffdf9,
-      transparent: true,
-      opacity: 0.52,
-      side: THREE.DoubleSide,
-      depthWrite: false
-    });
-    const dragonflyBodyGeo = new THREE.CylinderGeometry(0.011, 0.007, 0.24, 6);
-    dragonflyBodyGeo.rotateX(Math.PI / 2);
-    const dragonflyHeadGeo = new THREE.SphereGeometry(0.021, 6, 6);
-
-    function createDragonfly(bodyColor, cx, cy, cz, rx, rz, speed, phase) {
-      const group = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.35, metalness: 0.2 });
-      const body = new THREE.Mesh(dragonflyBodyGeo, bodyMat);
-      group.add(body);
-      const head = new THREE.Mesh(dragonflyHeadGeo, bodyMat);
-      head.position.set(0, 0.005, 0.125);
-      group.add(head);
-
-      const wings = [];
-      [
-        { side: -1, z: 0.045, len: 1.0, phaseOff: 0 },
-        { side: 1, z: 0.045, len: 1.0, phaseOff: 0 },
-        { side: -1, z: -0.005, len: 0.88, phaseOff: 0.45 },
-        { side: 1, z: -0.005, len: 0.88, phaseOff: 0.45 }
-      ].forEach((wCfg) => {
-        const pivot = new THREE.Group();
-        pivot.position.set(wCfg.side * 0.012, 0.012, wCfg.z);
-        const wMesh = new THREE.Mesh(dragonflyWingGeo, dragonflyWingMat);
-        wMesh.rotation.x = -Math.PI / 2;
-        wMesh.scale.x = wCfg.len;
-        wMesh.position.x = wCfg.side * 0.11 * wCfg.len;
-        pivot.add(wMesh);
-        group.add(pivot);
-        wings.push({ pivot, side: wCfg.side, phaseOff: wCfg.phaseOff });
-      });
-
-      group.position.set(cx, cy, cz);
-      scene.add(group);
-      dragonflies.push({ group, wings, cx, cy, cz, rx, rz, speed, phase });
-    }
-    createDragonfly(0x0f766e, -7.8, 0.95, 6.2, 2.2, 1.4, 0.42, 0.2);
-    createDragonfly(0xc2410c, -2.0, 1.08, 6.6, 2.0, 1.3, 0.36, 2.4);
-    if (!isMobile) {
-      createDragonfly(0x0369a1, 3.0, 0.88, 8.6, 1.8, 1.5, 0.46, 4.5);
-    }
-
-    // Hạt ánh sáng (light particles) bay chậm tạo chiều sâu (Mobile: 30, Desktop: 70)
-    const particleCount = isMobile ? 30 : 70;
-    const particlePositions = new Float32Array(particleCount * 3);
-    const particleMeta = [];
-    for (let i = 0; i < particleCount; i++) {
-      const px = -12 + rand() * 22;
-      const py = 0.4 + rand() * 7.2;
-      const pz = 0 + rand() * 14;
-      particlePositions[i * 3] = px;
-      particlePositions[i * 3 + 1] = py;
-      particlePositions[i * 3 + 2] = pz;
-      particleMeta.push({ baseY: py, speed: 0.4 + rand() * 0.6, phase: rand() * Math.PI * 2 });
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: 0xfffbeb,
-      size: 0.14,
-      transparent: true,
-      opacity: 0.68
-    });
-    const lightParticles = new THREE.Points(particleGeo, particleMat);
-    scene.add(lightParticles);
-
     // =========================================================================
     // 5. GẮN 21 HOTSPOT & CHẤM SÁNG LÊN MẶT TRƯỚC 2 VÁCH TƯỜNG (INSTANCED)
     // =========================================================================
@@ -1508,12 +1473,34 @@
     }
 
     function setModalImageWithFallback(imgEl, item) {
-      const primarySrc = item.popupImage || cropHotspotPreview(item);
-      const candidates = WALL_IMAGE_CANDIDATES[item.wall] || [];
-      let fallbackIdx = 0;
+      const popupCandidates = getPopupImageCandidates(item);
+      const wallCandidates = WALL_IMAGE_CANDIDATES[item.wall] || [];
+      let popupIdx = 0;
+      let triedCrop = false;
+      let wallIdx = 0;
+
+      imgEl.dataset.itemId = item.id;
+      imgEl.dataset.usingWallFallback = '0';
+      imgEl.alt = item.year || item.title;
+
       imgEl.onerror = () => {
-        if (fallbackIdx < candidates.length) {
-          const nextUrl = candidates[fallbackIdx++];
+        if (imgEl.dataset.itemId !== item.id) return;
+        if (popupIdx < popupCandidates.length) {
+          imgEl.src = popupCandidates[popupIdx++];
+          return;
+        }
+        if (!triedCrop) {
+          triedCrop = true;
+          imgEl.dataset.usingWallFallback = '1';
+          const cropped = cropHotspotPreview(item);
+          if (cropped) {
+            imgEl.src = cropped;
+            return;
+          }
+        }
+        if (wallIdx < wallCandidates.length) {
+          imgEl.dataset.usingWallFallback = '1';
+          const nextUrl = wallCandidates[wallIdx++];
           if (nextUrl && imgEl.src !== nextUrl) {
             imgEl.src = nextUrl;
             return;
@@ -1521,8 +1508,14 @@
         }
         imgEl.onerror = null;
       };
-      imgEl.src = primarySrc;
-      imgEl.alt = item.title;
+
+      if (popupCandidates.length > 0) {
+        imgEl.src = popupCandidates[popupIdx++];
+      } else {
+        triedCrop = true;
+        imgEl.dataset.usingWallFallback = '1';
+        imgEl.src = cropHotspotPreview(item);
+      }
     }
 
     function openModal(index) {
@@ -1531,7 +1524,6 @@
       const item = HOTSPOTS[currentIndex];
       document.getElementById('modal-badge').textContent = item.year;
       document.getElementById('modal-counter').textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${HOTSPOTS.length}`;
-      document.getElementById('modal-title').textContent = item.title;
       setModalImageWithFallback(document.getElementById('modal-img'), item);
 
       // Tự động tách đoạn bắt đầu bằng "Ảnh:" làm chú thích dưới bức hình
@@ -1739,30 +1731,6 @@
         }
         driftingPetalInst.instanceMatrix.needsUpdate = true;
       }
-
-      for (let i = 0; i < dragonflies.length; i++) {
-        const d = dragonflies[i];
-        const u = t * d.speed + d.phase;
-        const x = d.cx + Math.sin(u) * d.rx;
-        const z = d.cz + Math.sin(u * 2) * d.rz * 0.55;
-        const y = d.cy + Math.sin(u * 1.7 + d.phase) * 0.16;
-        const vx = Math.cos(u) * d.rx * d.speed;
-        const vz = Math.cos(u * 2) * d.rz * 1.1 * d.speed;
-        d.group.position.set(x, y, z);
-        d.group.rotation.y = Math.atan2(vx, vz);
-        d.group.rotation.z = -Math.sin(u) * 0.14;
-        for (let w = 0; w < d.wings.length; w++) {
-          const wing = d.wings[w];
-          wing.pivot.rotation.z = wing.side * Math.sin(t * 42 + d.phase + wing.phaseOff) * 0.52;
-        }
-      }
-
-      const pAttr = particleGeo.attributes.position;
-      for (let i = 0; i < particleCount; i++) {
-        const m = particleMeta[i];
-        pAttr.array[i * 3 + 1] = m.baseY + Math.sin(t * m.speed + m.phase) * 0.35;
-      }
-      pAttr.needsUpdate = true;
 
       for (let i = 0; i < pulseDots.length; i++) {
         const d = pulseDots[i];
