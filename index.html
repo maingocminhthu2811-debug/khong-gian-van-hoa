@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preload" as="image" href="/assets/aistudio/vach_1_f4308eab.webp" type="image/webp">
-  <link rel="preload" as="image" href="/assets/aistudio/vach_2_c7c72ea9.webp" type="image/webp">
+  <link rel="preload" as="image" href="/assets/aistudio/Pano-1.webp" type="image/webp">
+  <link rel="preload" as="image" href="/assets/aistudio/Pano-2.webp" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Merriweather:wght@700;900&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -175,16 +175,46 @@
     const isFileProtocol = window.location.protocol === 'file:';
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
     const WALL_IMAGES = {
-      1: "/assets/aistudio/vach_1_f4308eab.webp",
-      2: "/assets/aistudio/vach_2_c7c72ea9.webp"
+      1: "/assets/aistudio/Pano-1.webp",
+      2: "/assets/aistudio/Pano-2.webp"
     };
     const WALL_IMAGE_CANDIDATES = {
       1: isFileProtocol
-        ? ["./public/assets/aistudio/vach_1_f4308eab.webp", "./assets/aistudio/vach_1_f4308eab.webp", "/assets/aistudio/vach_1_f4308eab.webp"]
-        : ["/assets/aistudio/vach_1_f4308eab.webp", "./public/assets/aistudio/vach_1_f4308eab.webp", "./assets/aistudio/vach_1_f4308eab.webp"],
+        ? [
+            "./public/assets/aistudio/Pano-1.webp",
+            "./assets/aistudio/Pano-1.webp",
+            "./public/assets/Pano-1.webp",
+            "./assets/Pano-1.webp",
+            "./Pano-1.webp",
+            "/assets/aistudio/Pano-1.webp"
+          ]
+        : [
+            "/assets/aistudio/Pano-1.webp",
+            "./public/assets/aistudio/Pano-1.webp",
+            "./assets/aistudio/Pano-1.webp",
+            "/assets/Pano-1.webp",
+            "./public/assets/Pano-1.webp",
+            "./assets/Pano-1.webp",
+            "./Pano-1.webp"
+          ],
       2: isFileProtocol
-        ? ["./public/assets/aistudio/vach_2_c7c72ea9.webp", "./assets/aistudio/vach_2_c7c72ea9.webp", "/assets/aistudio/vach_2_c7c72ea9.webp"]
-        : ["/assets/aistudio/vach_2_c7c72ea9.webp", "./public/assets/aistudio/vach_2_c7c72ea9.webp", "./assets/aistudio/vach_2_c7c72ea9.webp"]
+        ? [
+            "./public/assets/aistudio/Pano-2.webp",
+            "./assets/aistudio/Pano-2.webp",
+            "./public/assets/Pano-2.webp",
+            "./assets/Pano-2.webp",
+            "./Pano-2.webp",
+            "/assets/aistudio/Pano-2.webp"
+          ]
+        : [
+            "/assets/aistudio/Pano-2.webp",
+            "./public/assets/aistudio/Pano-2.webp",
+            "./assets/aistudio/Pano-2.webp",
+            "/assets/Pano-2.webp",
+            "./public/assets/Pano-2.webp",
+            "./assets/Pano-2.webp",
+            "./Pano-2.webp"
+          ]
     };
     const resolvedWallImageUrls = {
       1: WALL_IMAGE_CANDIDATES[1][0],
@@ -199,91 +229,91 @@
     const HOTSPOTS = [
       // ==================== VÁCH 1 (1890 – 1946) ====================
       {
-        id: "v1-01", wall: 1, xPercent: 12.5, yPercent: 88.0, wPercent: 22.0, hPercent: 21.0,
+        id: "v1-01", wall: 1, xPercent: 12.2, yPercent: 88.5, wPercent: 23.6, hPercent: 21.5,
         year: "1890",
         title: "Quê hương Làng Sen (19/5/1890)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người được sinh ra tại làng Kim Liên, xã Nam Liên (nay là xã Kim Liên), huyện Nam Đàn, tỉnh Nghệ An, lấy tên Nguyễn Sinh Cung.\n\nẢnh: Làng Sen quê Bác."
       },
       {
-        id: "v1-02", wall: 1, xPercent: 32.5, yPercent: 32.5, wPercent: 18.5, hPercent: 20.0,
+        id: "v1-02", wall: 1, xPercent: 33.5, yPercent: 32.2, wPercent: 18.4, hPercent: 20.8,
         year: "1907–1908",
         title: "Thời niên thiếu tại Trường Quốc học Huế",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người lấy tên là Nguyễn Tất Thành và vào học tại Quốc học Huế.\n\nẢnh: Trường Quốc học Huế là ngôi trường mà người thanh niên yêu nước Nguyễn Tất Thành - Chủ tịch Hồ Chí Minh từng theo học vào những năm đầu thế kỷ XX."
       },
       {
-        id: "v1-03", wall: 1, xPercent: 28.0, yPercent: 64.5, wPercent: 15.5, hPercent: 21.0,
+        id: "v1-03", wall: 1, xPercent: 28.6, yPercent: 64.5, wPercent: 16.2, hPercent: 21.2,
         year: "1910",
         title: "Dạy học tại Trường Dục Thanh (Phan Thiết)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Trên đường vào Sài Gòn, Người dừng chân tại Phan Thiết và làm thầy giáo dạy học tại Trường Dục Thanh.\n\nẢnh: Trường Dục Thanh, nơi Bác sống và dạy học tại Thành phố Phan Thiết, tỉnh Bình Thuận."
       },
       {
-        id: "v1-04", wall: 1, xPercent: 33.8, yPercent: 86.5, wPercent: 20.2, hPercent: 21.5,
+        id: "v1-04", wall: 1, xPercent: 34.6, yPercent: 87.2, wPercent: 20.2, hPercent: 22.8,
         year: "1911",
         title: "Rời Bến Nhà Rồng tìm đường cứu nước (5/6/1911)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người lên tàu Amiral Latouche - Tréville rời bến Nhà Rồng (Sài Gòn) lên đường sang các nước phương Tây tìm đường cứu nước, với tên gọi Văn Ba.\n\nẢnh: Bến Nhà Rồng, tên chính thức là Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh."
       },
       {
-        id: "v1-05", wall: 1, xPercent: 48.4, yPercent: 37.0, wPercent: 10.6, hPercent: 28.5,
+        id: "v1-05", wall: 1, xPercent: 49.5, yPercent: 36.6, wPercent: 10.6, hPercent: 28.6,
         year: "1919",
         title: "Bản Yêu sách của Nhân dân An Nam",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Ngày 18-6-1919: Người lấy tên Nguyễn Ái Quốc và gửi đến Hội nghị hòa bình Versailles Bản “Yêu sách của Nhân dân An Nam”."
       },
       {
-        id: "v1-06", wall: 1, xPercent: 60.7, yPercent: 33.5, wPercent: 12.2, hPercent: 18.5,
+        id: "v1-06", wall: 1, xPercent: 62.0, yPercent: 33.4, wPercent: 11.8, hPercent: 18.6,
         year: "1920",
         title: "Đại hội Tours (Pháp)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc dự Đại hội Toàn quốc lần thứ XVIII Đảng Xã hội Pháp tại Thành phố Tours, tại đó Đại hội bỏ phiếu tán thành Quốc tế Cộng sản.\n\nẢnh: Nguyễn Ái Quốc tại Đại hội toàn quốc lần thứ XVIII Đảng Xã hội Pháp năm 1920."
       },
       {
-        id: "v1-07", wall: 1, xPercent: 53.0, yPercent: 61.5, wPercent: 13.0, hPercent: 15.0,
+        id: "v1-07", wall: 1, xPercent: 54.1, yPercent: 60.8, wPercent: 12.8, hPercent: 15.2,
         year: "1921",
         title: "Hội Liên hiệp các dân tộc thuộc địa & Báo Le Paria",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc tham gia thành lập Hội Liên hiệp các dân tộc thuộc địa Pháp; xuất bản tờ báo “Le Paria” (Người cùng khổ) ở Pháp (1922).\n\nẢnh: Chân dung Nhà báo Nguyễn Ái Quốc và một trong những số báo của tờ “Le Paria”."
       },
       {
-        id: "v1-08", wall: 1, xPercent: 60.8, yPercent: 88.5, wPercent: 12.0, hPercent: 16.5,
+        id: "v1-08", wall: 1, xPercent: 62.0, yPercent: 88.0, wPercent: 11.8, hPercent: 15.8,
         year: "1927",
         title: "Tác phẩm Đường cách mệnh",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Tác phẩm “Đường cách mệnh” của Người được xuất bản, là kim chỉ nam cho đường lối cách mạng Việt Nam."
       },
       {
-        id: "v1-09", wall: 1, xPercent: 74.7, yPercent: 21.2, wPercent: 13.2, hPercent: 19.0,
+        id: "v1-09", wall: 1, xPercent: 75.8, yPercent: 21.6, wPercent: 12.8, hPercent: 18.6,
         year: "1930",
         title: "Hội nghị thành lập Đảng Cộng sản Việt Nam (3/2/1930)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc chủ tọa Hội nghị thành lập Đảng họp tại Cửu Long (gần Hồng Kông). Hội nghị đã thông qua Chính cương vắn tắt, Sách lược vắn tắt, Điều lệ Đảng do chính Người soạn thảo và thống nhất 3 tổ chức Cộng sản Việt Nam lấy tên gọi là Đảng Cộng sản Việt Nam.\n\nẢnh: Tranh ký họa tái hiện Hội nghị thành lập Đảng Cộng sản Việt Nam vào ngày 3-2-1930 tại Cửu Long (gần Hồng Kông - Trung Quốc), do Nguyễn Ái Quốc làm chủ tọa."
       },
       {
-        id: "v1-10", wall: 1, xPercent: 74.7, yPercent: 58.0, wPercent: 13.4, hPercent: 15.5,
+        id: "v1-10", wall: 1, xPercent: 75.8, yPercent: 58.1, wPercent: 12.8, hPercent: 15.4,
         year: "1941",
         title: "Trở về Tổ quốc trực tiếp lãnh đạo cách mạng (28/1/1941)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Nguyễn Ái Quốc về nước tiếp tục lãnh đạo phong trào cách mạng sau 30 năm bôn ba tìm đường cứu nước.\n\nẢnh: Bác Hồ làm việc tại chiến khu Việt Bắc trong thời kỳ kháng chiến chống Pháp."
       },
       {
-        id: "v1-11", wall: 1, xPercent: 90.8, yPercent: 35.6, wPercent: 16.2, hPercent: 20.8,
+        id: "v1-11", wall: 1, xPercent: 91.7, yPercent: 36.0, wPercent: 15.8, hPercent: 20.4,
         year: "1942–1943",
         title: "Tập thơ Nhật ký trong tù",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Người bị chính quyền Tưởng Giới Thạch bắt giam tại các nhà lao ở tỉnh Quảng Tây (Trung Quốc). Trong thời gian này, Bác viết tập thơ “Ngục trung nhật ký” (Nhật ký trong tù), gồm 134 bài theo thể Đường luật.\n\nẢnh: Tập thơ “Nhật ký trong tù” của Chủ tịch Hồ Chí Minh đã được dịch ra hàng chục ngôn ngữ trên khắp thế giới."
       },
       {
-        id: "v1-12", wall: 1, xPercent: 94.3, yPercent: 55.5, wPercent: 9.2, hPercent: 14.5,
+        id: "v1-12", wall: 1, xPercent: 95.2, yPercent: 55.7, wPercent: 8.9, hPercent: 14.0,
         year: "1945",
         title: "Đọc bản Tuyên ngôn Độc lập (2/9/1945)",
         source: "Vách 1 • Tư liệu lịch sử",
         content: "Tại Quảng trường Ba Đình (Hà Nội), thay mặt Chính phủ lâm thời, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.\n\nẢnh: Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập."
       },
       {
-        id: "v1-13", wall: 1, xPercent: 91.0, yPercent: 83.5, wPercent: 16.5, hPercent: 22.0,
+        id: "v1-13", wall: 1, xPercent: 91.7, yPercent: 83.4, wPercent: 15.8, hPercent: 21.6,
         year: "1946",
         title: "Quốc hội khóa I bầu làm Chủ tịch nước",
         source: "Vách 1 • Tư liệu lịch sử",
@@ -291,56 +321,56 @@
       },
       // ==================== VÁCH 2 (1946 – 1990 & BÁO CHÍ) ====================
       {
-        id: "v2-01", wall: 2, xPercent: 8.5, yPercent: 19.6, wPercent: 14.2, hPercent: 18.0,
+        id: "v2-01", wall: 2, xPercent: 8.7, yPercent: 20.5, wPercent: 14.6, hPercent: 18.2,
         year: "1946",
         title: "Lời kêu gọi toàn quốc kháng chiến (19/12/1946)",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Hồ Chủ tịch ra Lời kêu gọi toàn quốc kháng chiến, chống thực dân Pháp xâm lược, bảo vệ độc lập, tự do của Tổ quốc, bảo vệ và phát triển những thành quả của Cách mạng Tháng Tám.\n\nẢnh: Bút tích “Lời kêu gọi toàn quốc kháng chiến” của Hồ Chủ tịch."
       },
       {
-        id: "v2-02", wall: 2, xPercent: 8.7, yPercent: 56.0, wPercent: 14.2, hPercent: 24.5,
+        id: "v2-02", wall: 2, xPercent: 8.7, yPercent: 56.6, wPercent: 14.6, hPercent: 24.4,
         year: "1951",
         title: "Đại hội lần thứ II của Đảng",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Tại Đại hội lần thứ II của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng.\n\nẢnh: Đại hội Đại biểu toàn quốc lần thứ II họp từ ngày 11 đến 19.2.1951 tại Chiêm Hóa, Tuyên Quang."
       },
       {
-        id: "v2-03", wall: 2, xPercent: 29.7, yPercent: 27.0, wPercent: 25.0, hPercent: 20.0,
+        id: "v2-03", wall: 2, xPercent: 30.0, yPercent: 27.6, wPercent: 24.6, hPercent: 19.4,
         year: "1953–1954",
         title: "Chiến thắng lịch sử Điện Biên Phủ",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Dưới sự lãnh đạo của Trung ương Đảng, đứng đầu là Chủ tịch Hồ Chí Minh, cuộc kháng chiến của nhân dân Việt Nam chống thực dân Pháp xâm lược đã giành được thắng lợi to lớn, kết thúc bằng chiến thắng Điện Biên Phủ “lừng lẫy năm châu, chấn động địa cầu”.\n\nẢnh: Bộ chỉ huy Chiến dịch Điện Biên Phủ - Chủ tịch Hồ Chí Minh (giữa), Đại tướng, Tổng Tư lệnh Võ Nguyên Giáp (ngoài cùng bên phải) và các đồng chí trong Bộ Chỉ huy chiến dịch; Chiến thắng Điện Biên Phủ ngày 7-5-1954 đi vào lịch sử."
       },
       {
-        id: "v2-04", wall: 2, xPercent: 29.8, yPercent: 53.8, wPercent: 25.0, hPercent: 20.2,
+        id: "v2-04", wall: 2, xPercent: 30.0, yPercent: 54.5, wPercent: 24.6, hPercent: 20.0,
         year: "1965",
         title: "Bút tích Di chúc của Chủ tịch Hồ Chí Minh",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Năm 1965, Chủ tịch Hồ Chí Minh bắt đầu viết Di chúc.\n\nẢnh: Bút tích Di chúc của Chủ tịch Hồ Chí Minh."
       },
       {
-        id: "v2-05", wall: 2, xPercent: 52.4, yPercent: 21.1, wPercent: 17.6, hPercent: 20.5,
+        id: "v2-05", wall: 2, xPercent: 52.6, yPercent: 22.0, wPercent: 17.2, hPercent: 19.6,
         year: "1960",
         title: "Đại hội lần thứ III của Đảng",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Tại Đại hội lần thứ III của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng Lao động Việt Nam.\n\nẢnh: Tại Đại hội lần thứ III của Đảng Lao động Việt Nam năm 1960."
       },
       {
-        id: "v2-06", wall: 2, xPercent: 61.8, yPercent: 53.5, wPercent: 14.0, hPercent: 14.5,
+        id: "v2-06", wall: 2, xPercent: 62.0, yPercent: 54.1, wPercent: 13.8, hPercent: 14.4,
         year: "1969",
         title: "Ngày 2/9/1969 — Tiếc thương vô hạn",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Chủ tịch Hồ Chí Minh qua đời trong sự tiếc nuối của dân tộc Việt Nam và nhân dân thế giới."
       },
       {
-        id: "v2-07", wall: 2, xPercent: 60.0, yPercent: 84.8, wPercent: 17.8, hPercent: 20.5,
+        id: "v2-07", wall: 2, xPercent: 60.0, yPercent: 84.3, wPercent: 17.6, hPercent: 21.0,
         year: "1990",
         title: "UNESCO vinh danh Danh nhân văn hóa thế giới",
         source: "Vách 2 • Tư liệu lịch sử",
         content: "Chủ tịch Hồ Chí Minh được UNESCO phong tặng danh hiệu “Anh hùng giải phóng dân tộc, Danh nhân văn hóa thế giới”.\n\nẢnh: Công viên Tượng đài Chủ tịch Hồ Chí Minh (Quận 1, TP.HCM)."
       },
       {
-        id: "v2-08", wall: 2, xPercent: 87.5, yPercent: 29.2, wPercent: 21.6, hPercent: 51.5,
+        id: "v2-08", wall: 2, xPercent: 87.0, yPercent: 29.9, wPercent: 21.2, hPercent: 50.6,
         year: "BÁO CHÍ",
         title: "Bác Hồ với Báo chí Cách mạng Việt Nam",
         source: "Vách 2 • Tư liệu TTXVN",
@@ -624,7 +654,7 @@
     const pebbleDummy = new THREE.Object3D();
 
     function buildWallPanel(wallNum, group) {
-      const mat = new THREE.MeshBasicMaterial({ map: sharedFallbackWallTex, fog: false });
+      const mat = new THREE.MeshBasicMaterial({ map: sharedFallbackWallTex, fog: false, toneMapped: false });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(WALL_WIDTH, WALL_HEIGHT), mat);
       mesh.position.y = WALL_HEIGHT / 2;
       group.add(mesh);
