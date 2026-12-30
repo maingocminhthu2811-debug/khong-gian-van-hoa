@@ -86,6 +86,7 @@
     }
     .modal-card-h { max-height: 90vh; max-height: 90dvh; }
     .modal-img-h { max-height: 46vh; max-height: 46dvh; }
+    .modal-img-only-h { max-height: 78vh; max-height: 78dvh; }
     .modal-text-col-h { max-height: 44vh; max-height: 44dvh; }
     .lightbox-img-h { max-height: 88vh; max-height: 88dvh; }
     @media (min-width: 768px) {
@@ -125,8 +126,9 @@
   </footer>
   <!-- Popup 2D đọc tư liệu -->
   <div id="modal-overlay" class="light-lock safari-blur-modal fixed inset-0 z-40 hidden items-center justify-center bg-stone-950/65 p-3 sm:p-5 opacity-0 transition-opacity duration-300">
-    <div id="modal-card" class="light-lock modal-card-h bg-[#fffdf9] text-stone-900 w-full max-w-5xl rounded-2xl shadow-[0_24px_70px_-15px_rgba(41,30,18,0.45)] border border-amber-300/70 overflow-hidden flex flex-col md:flex-row scale-95 opacity-0 transition-all duration-300 ease-out">
-      <div class="md:w-[58%] min-w-0 bg-[#f5f0e6] flex flex-col justify-center p-3 sm:p-4 border-b md:border-b-0 md:border-r border-amber-200/60">
+    <div id="modal-card" class="relative light-lock modal-card-h bg-[#fffdf9] text-stone-900 w-full max-w-5xl rounded-2xl shadow-[0_24px_70px_-15px_rgba(41,30,18,0.45)] border border-amber-300/70 overflow-hidden flex flex-col md:flex-row scale-95 opacity-0 transition-all duration-300 ease-out">
+      <button id="modal-close-floating" aria-label="Đóng" class="hidden absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#fffdf9]/95 hover:bg-amber-100 border border-amber-300/80 shadow-md text-stone-700 font-bold text-xl leading-none items-center justify-center transition">×</button>
+      <div id="modal-img-col" class="md:w-[58%] min-w-0 bg-[#f5f0e6] flex flex-col justify-center p-3 sm:p-4 border-b md:border-b-0 md:border-r border-amber-200/60">
         <div class="flex-1 min-w-0 flex items-center justify-center min-h-[180px] sm:min-h-[200px]">
           <div class="bg-white p-1.5 sm:p-2 rounded-lg border border-stone-200/90 shadow-[0_10px_28px_-8px_rgba(45,35,20,0.22)] ring-1 ring-amber-900/5 max-w-full flex items-center justify-center overflow-hidden">
             <img id="modal-img" src="" alt="" decoding="async" draggable="false" title="Bấm để phóng to toàn màn hình" class="modal-img-safe modal-img-h object-contain w-auto h-auto max-w-full rounded-[4px] cursor-zoom-in transition-transform duration-200 hover:scale-[1.01]">
@@ -134,7 +136,7 @@
         </div>
         <p id="modal-caption" class="hidden text-xs text-stone-600 mt-2.5 italic text-center leading-relaxed px-2 min-w-0 [overflow-wrap:anywhere]"></p>
       </div>
-      <div class="md:w-[42%] min-w-0 modal-text-col-h flex flex-col bg-[#fffdf9] text-stone-900">
+      <div id="modal-text-col" class="md:w-[42%] min-w-0 modal-text-col-h flex flex-col bg-[#fffdf9] text-stone-900">
         <div class="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 border-b border-amber-200/50 min-w-0">
           <div class="flex items-start justify-between gap-3 min-w-0">
             <div class="flex-1 min-w-0">
@@ -152,6 +154,11 @@
           <button id="modal-prev" class="px-4 py-2 rounded-xl bg-[#fffdf9] border border-amber-300/80 hover:bg-amber-50 text-xs sm:text-sm font-semibold text-stone-700 transition whitespace-nowrap">← Trước</button>
           <button id="modal-next" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-xs sm:text-sm font-semibold text-amber-50 transition shadow-sm whitespace-nowrap">Tiếp theo →</button>
         </div>
+      </div>
+      <div id="modal-img-only-nav" class="hidden px-4 py-2.5 sm:px-5 border-t border-amber-200/60 bg-[#faf6ee] items-center justify-between gap-2 shrink-0 w-full">
+        <button id="modal-img-prev" class="px-3.5 py-1.5 rounded-xl bg-[#fffdf9] border border-amber-300/80 hover:bg-amber-50 text-xs sm:text-sm font-semibold text-stone-700 transition whitespace-nowrap">← Trước</button>
+        <span id="modal-img-counter" class="text-xs font-semibold tracking-widest text-amber-800/80 tabular-nums">21 / 21</span>
+        <button id="modal-img-next" class="px-3.5 py-1.5 rounded-xl bg-red-800 hover:bg-red-900 text-xs sm:text-sm font-semibold text-amber-50 transition shadow-sm whitespace-nowrap">Tiếp theo →</button>
       </div>
     </div>
   </div>
@@ -404,6 +411,7 @@
       },
       {
         id: "v2-08", wall: 2, xPercent: 87.0, yPercent: 29.9, wPercent: 21.2, hPercent: 50.6,
+        imageOnly: true,
         popupImage: `${POPUP_IMAGE_BASE}v2-08.webp`,
         year: "BÁC HỒ VỚI BÁO CHÍ CÁCH MẠNG VIỆT NAM",
         title: "Bác Hồ với Báo chí Cách mạng Việt Nam",
@@ -1512,39 +1520,78 @@
       }
     }
 
+    const modalImgCol = document.getElementById('modal-img-col');
+    const modalTextCol = document.getElementById('modal-text-col');
+    const modalCloseFloating = document.getElementById('modal-close-floating');
+    const modalImgOnlyNav = document.getElementById('modal-img-only-nav');
+    const modalImgCounter = document.getElementById('modal-img-counter');
+
     function openModal(index) {
       clearPendingModal();
       currentIndex = (index + HOTSPOTS.length) % HOTSPOTS.length;
       const item = HOTSPOTS[currentIndex];
-      document.getElementById('modal-badge').textContent = item.year;
-      document.getElementById('modal-counter').textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${HOTSPOTS.length}`;
-      setModalImageWithFallback(document.getElementById('modal-img'), item);
-
-      // Tự động tách đoạn bắt đầu bằng "Ảnh:" làm chú thích dưới bức hình
-      const paragraphs = item.content.split('\n\n').map((p) => p.trim()).filter(Boolean);
-      const bodyParagraphs = [];
-      const captionParagraphs = [];
-      paragraphs.forEach((p) => {
-        if (/^Ảnh\s*:/i.test(p)) captionParagraphs.push(p);
-        else bodyParagraphs.push(p);
-      });
-
-      const contentEl = document.getElementById('modal-content');
-      contentEl.innerHTML = '';
-      bodyParagraphs.forEach((text) => {
-        const pEl = document.createElement('p');
-        pEl.textContent = text;
-        contentEl.appendChild(pEl);
-      });
-      contentEl.scrollTop = 0;
-
+      const isImageOnly = Boolean(item.imageOnly || item.id === 'v2-08');
+      const counterText = `${String(currentIndex + 1).padStart(2, '0')} / ${HOTSPOTS.length}`;
+      const modalImgEl = document.getElementById('modal-img');
       const captionEl = document.getElementById('modal-caption');
-      if (captionParagraphs.length > 0) {
-        captionEl.textContent = captionParagraphs.join(' ');
-        captionEl.classList.remove('hidden');
-      } else {
+
+      document.getElementById('modal-badge').textContent = item.year;
+      document.getElementById('modal-counter').textContent = counterText;
+      modalImgCounter.textContent = counterText;
+      setModalImageWithFallback(modalImgEl, item);
+
+      if (isImageOnly) {
+        modalCard.classList.remove('md:flex-row');
+        modalTextCol.classList.add('hidden');
+        modalTextCol.classList.remove('flex');
+        modalImgCol.classList.remove('md:w-[58%]', 'border-b', 'md:border-r', 'p-3', 'sm:p-4');
+        modalImgCol.classList.add('w-full', 'md:w-full', 'p-2.5', 'sm:p-3.5', 'flex-1', 'min-h-0');
+        modalImgEl.classList.remove('modal-img-h');
+        modalImgEl.classList.add('modal-img-only-h');
+        modalCloseFloating.classList.remove('hidden');
+        modalCloseFloating.classList.add('flex');
+        modalImgOnlyNav.classList.remove('hidden');
+        modalImgOnlyNav.classList.add('flex');
         captionEl.textContent = '';
         captionEl.classList.add('hidden');
+      } else {
+        modalCard.classList.add('md:flex-row');
+        modalTextCol.classList.remove('hidden');
+        modalTextCol.classList.add('flex');
+        modalImgCol.classList.remove('w-full', 'md:w-full', 'p-2.5', 'sm:p-3.5', 'flex-1', 'min-h-0');
+        modalImgCol.classList.add('md:w-[58%]', 'border-b', 'md:border-r', 'p-3', 'sm:p-4');
+        modalImgEl.classList.remove('modal-img-only-h');
+        modalImgEl.classList.add('modal-img-h');
+        modalCloseFloating.classList.add('hidden');
+        modalCloseFloating.classList.remove('flex');
+        modalImgOnlyNav.classList.add('hidden');
+        modalImgOnlyNav.classList.remove('flex');
+
+        // Tự động tách đoạn bắt đầu bằng "Ảnh:" làm chú thích dưới bức hình
+        const paragraphs = item.content.split('\n\n').map((p) => p.trim()).filter(Boolean);
+        const bodyParagraphs = [];
+        const captionParagraphs = [];
+        paragraphs.forEach((p) => {
+          if (/^Ảnh\s*:/i.test(p)) captionParagraphs.push(p);
+          else bodyParagraphs.push(p);
+        });
+
+        const contentEl = document.getElementById('modal-content');
+        contentEl.innerHTML = '';
+        bodyParagraphs.forEach((text) => {
+          const pEl = document.createElement('p');
+          pEl.textContent = text;
+          contentEl.appendChild(pEl);
+        });
+        contentEl.scrollTop = 0;
+
+        if (captionParagraphs.length > 0) {
+          captionEl.textContent = captionParagraphs.join(' ');
+          captionEl.classList.remove('hidden');
+        } else {
+          captionEl.textContent = '';
+          captionEl.classList.add('hidden');
+        }
       }
 
       document.getElementById('current-index-label').textContent = `${currentIndex + 1}/${HOTSPOTS.length}`;
@@ -1638,9 +1685,12 @@
     lightbox.onclick = (e) => { if (e.target === lightbox) closeLightbox(); };
 
     document.getElementById('modal-close').onclick = closeModal;
+    modalCloseFloating.onclick = closeModal;
     modal.onclick = (e) => { if (e.target === modal) closeModal(); };
     document.getElementById('modal-prev').onclick = () => { focusHotspot(currentIndex - 1); openModal(currentIndex); };
     document.getElementById('modal-next').onclick = () => { focusHotspot(currentIndex + 1); openModal(currentIndex); };
+    document.getElementById('modal-img-prev').onclick = () => { focusHotspot(currentIndex - 1); openModal(currentIndex); };
+    document.getElementById('modal-img-next').onclick = () => { focusHotspot(currentIndex + 1); openModal(currentIndex); };
     document.getElementById('btn-prev').onclick = () => focusHotspot(currentIndex - 1);
     document.getElementById('btn-next').onclick = () => focusHotspot(currentIndex + 1);
     document.getElementById('btn-open-current').onclick = () => openModal(currentIndex);
